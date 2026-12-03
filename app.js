@@ -243,21 +243,39 @@ function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" hr
  return `<section class="hero"><div id="sign" aria-label="oddly fine: iplere asılı balon harfler. Harfe dokun, birbirine çarpsınlar. Aşağı çekince o harfin sayfası açılır."><svg></svg></div>
  <p class="motto"><span>kadim dertler, yeni sürüm.</span></p><p class="hint">harfe dokun ya da yana çek: birbirine çarpsınlar · aşağı çek: sayfası açılsın</p></section>
  <div class="wrap"><div class="doors">${doors}</div></div>`}
+const ROT=[-6,4,-3,7];
+function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
+ const fl=[0,1,2].map(n=>`<img class="fl f${n}" src="${st(n)}" alt="" loading="lazy">`).join('');
+ const peek=[0,1,2,3].map(n=>`<img src="${st(n)}" alt="${esc(s.n)} serisinden sticker" loading="lazy" style="--r:${ROT[n]}deg">`).join('');
+ return `<div class="prod${j%2?' flip':''}" style="--c:${L.c}" data-v="sticker">
+ <div class="stage"><div class="paper"><img src="${s.sheet}" alt="${esc(s.n)} A3 sticker sayfası" loading="lazy"><span class="peel"></span></div>${fl}<span class="stamp">A3 · 11 sticker</span>
+  <div class="mugs" aria-hidden="true"><div class="mug"><img src="${st(1)}" alt=""><i></i><i></i><i></i></div><div class="mug m2"><img src="${st(3)}" alt=""></div></div></div>
+ <div class="info"><div class="ptabs" role="tablist"><button role="tab" data-v="sticker" aria-selected="true">✂ sticker</button><button role="tab" data-v="kupa" aria-selected="false">☕ kupa</button></div>
+  <div class="pv pv-sticker"><h3>${esc(s.n)} <span>sticker sayfası</span></h3>
+  <p class="quote">“${esc(h[0])}” <b>${esc(h[1])}</b></p>
+  <ul class="specs"><li>A3 · 29,7 × 42 cm</li><li>11 kiss-cut sticker</li><li>vinil</li><li>tek tek soyulur</li></ul>
+  <p class="plab">içinden çıkanlardan</p><div class="peek">${peek}</div>
+  <div class="buy"><span class="price">yakında</span><span class="note">ilk baskı hazırlanıyor</span></div></div>
+  <div class="pv pv-kupa"><h3>${esc(s.n)} <span>kupa</span></h3><p class="quote">Bu serinin lafları yakında kupada da. Sabah kahvesi biraz daha idare etsin diye.</p>
+  <ul class="specs"><li>seramik kupa</li><li>tek laf ya da karışık</li></ul>
+  <div class="buy"><span class="price">yakında</span><span class="note">kupa makinesi ısınıyor</span></div></div></div></div>`}
 function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.length],next=ORD[(i+1)%ORD.length];
  const ser=L.series.map((s,j)=>{if(s.iller){const IL=OF.iller;const p2=n=>String(n).padStart(2,'0');
   return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
   <div class="ilwrap"><div class="plates" role="list">${IL.map(([n,il],q)=>`<button class="pl${q?'':' on'}" data-n="${p2(n)}" data-il="${esc(il)}" role="listitem"><i>TR</i><b>${p2(n)}</b> ${esc(il)}</button>`).join('')}</div>
   <figure class="ilfig"><img id="ilimg" src="il01.jpg" alt="01 Adana A3 sticker sayfası"><figcaption id="ilcap">01 Adana · A3 sayfa · 11 sticker</figcaption></figure></div></section>`}
-  const sheet=s.sheet?`<article class="card a3"><img src="${s.sheet}" alt="${esc(s.n)} A3 sticker sayfası" loading="lazy"><div class="t"><b>A3 sticker sayfası · 11 sticker</b><i>yakında</i></div></article>`:'';
+  const sheet='';
+  const prod=s.sheet?prodHTML(s,L,j):'';
   const cards=sheet+s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.sheet?'':(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join(''));
   return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p>${s.trend?`<span class="trend">gündem · ${esc(s.trend)}</span>`:''}</div></div>
-  <div class="shelf">${cards||`<article class="card"><div class="soon">bu seri ilmek ilmek geliyor</div><div class="t"><b>Yakında</b><i>—</i></div></article>`}</div></section>`}).join('');
+  ${prod}${(cards||!prod)?`<div class="shelf">`:'<div hidden>'}${cards||`<article class="card"><div class="soon">bu seri ilmek ilmek geliyor</div><div class="t"><b>Yakında</b><i>—</i></div></article>`}</div></section>`}).join('');
  return `<div class="wrap"><section class="sec"><div class="knot" data-knot><span class="badge" style="--c:${L.c}">${L.L}</span><div><h1>${L.L} sayfası</h1><p class="sub">${esc(L.tag)}. Önce bir el oyun, sonra seriler.</p><div class="chips">${L.series.map((s,j)=>`<a class="chip" href="#s-${k}-${j}" style="text-decoration:none;color:inherit">${esc(s.n)}</a>`).join('')}</div></div></div>
  <div class="game"><div class="ghead"><span>${esc(L.game.t)}</span><span id="ghud"></span></div><canvas id="gc" tabindex="0" aria-label="${esc(L.game.t)}: ${esc(L.game.d)}"></canvas>
  <div class="pad" id="pad"><button data-d="L" aria-label="sol">◀</button><button data-d="U" aria-label="yukarı">▲</button><button data-d="D" aria-label="aşağı">▼</button><button data-d="R" aria-label="sağ">▶</button></div></div>
  <p class="gdesc">${esc(L.game.d)}</p></section>${ser}
  <div class="next"><a class="back" href="#/${prev}" style="--c:${LT[prev].c}">← ${LT[prev].L}</a><a class="back" href="#/">ana sayfa</a><a class="back" href="#/${next}" style="--c:${LT[next].c}">${LT[next].L} →</a></div></div>`}
 
+document.addEventListener('click',e=>{const b=e.target.closest('.ptabs button');if(!b)return;const p=b.closest('.prod');p.dataset.v=b.dataset.v;p.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b))});
 function route(){const h=location.hash;
  if(h.startsWith('#s-'))return;/* sayfa içi seri bağlantısı */
  const k=(h.match(/^#\/(\w)/)||[])[1];const ok=k&&LT[k];
