@@ -16,7 +16,7 @@ const IC={
  film:'<rect x="3" y="9" width="20" height="13" rx="2"/><path d="M3 9 21 4l1 4M8 7.5l2 3M14 6l2 3"/>',
  igne:'<path d="M5 21 20 6"/><ellipse cx="20.5" cy="5.5" rx="2" ry="3.4" transform="rotate(45 20.5 5.5)"/><path d="M3 9q4 2 6-2" stroke="#FF5E5B"/>',
  not:'<path d="M6 3h11l4 4v16H6z"/><path d="M10 10h7M10 14h7M10 18h4"/>',
- ev:'<path d="M3 13 13 4l10 9"/><path d="M6 11v11h14V11"/><rect x="10" y="15" width="6" height="7"/>'};
+ ev:'<path d="M5 13V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><path d="M3 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v6H3z"/><path d="M6 19v2M20 19v2"/>'};
 const icon=k=>`<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1E1B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 document.getElementById('links').innerHTML=['o','d','d','l','y','f','i','n','e'].map(k=>`<a href="#/${k}" style="--c:${LT[k].c}" aria-label="${LT[k].L} sayfası">${LT[k].L}</a>`).join('');
 document.getElementById('tab').innerHTML=`<a href="#/" style="--c:#FFF4DC" aria-label="ana sayfa">${icon('ev0')}</a>`+ORD.map(k=>`<a href="#/${k}" style="--c:${LT[k].c}" aria-label="${LT[k].L} sayfası">${icon(LT[k].icon)}</a>`).join('');
@@ -90,10 +90,12 @@ function buildRope(){const H=document.documentElement.scrollHeight,W=document.do
  let d=`M${x} ${y}`,side=1;
  const knots=[...document.querySelectorAll('[data-knot] .badge')].map(b=>{const r=b.getBoundingClientRect();return[r.left+r.width/2,r.top+sy+r.height/2,r.width/2]});
  const ex=Math.min(W-26,W*.95);d+=` C${x+60} ${y+80} ${ex} ${y+60} ${ex} ${y+160}`;x=ex;y+=160;
- for(const[kx,ky,kr]of knots){const R=kr+14,ent=kx+R;d+=` C${x} ${Math.max(y+40,ky-200)} ${ent+R*1.6} ${ky-R*1.6} ${ent} ${ky}`;
+ const fe=document.getElementById('endknot').getBoundingClientRect();const fy=fe.top+sy-38;
+ knots.forEach(([kx,ky,kr],q)=>{const R=kr+14,ent=kx+R;d+=` C${x} ${Math.max(y+40,ky-200)} ${ent+R*1.6} ${ky-R*1.6} ${ent} ${ky}`;
   d+=` A${R} ${R} 0 1 1 ${kx-R} ${ky} A${R} ${R} 0 1 1 ${kx+R} ${ky}`;
-  side=kx<W/2?1:-1;const nx=side>0?Math.min(W-22,W*.96):Math.max(22,W*.04);d+=` C${kx+R*2} ${ky+R*3} ${nx} ${ky+140} ${nx} ${ky+260}`;x=nx;y=ky+260}
- const fe=document.getElementById('endknot').getBoundingClientRect();const fy=fe.top+sy-20;if(fy>y)d+=` C${x} ${fy-120} ${W/2} ${fy-90} ${W/2} ${fy}`;
+  if(q===knots.length-1){d+=` C${kx+R*1.5} ${ky+R*2.5} ${W/2} ${fy-110} ${W/2} ${fy}`;x=W/2;y=fy;return}
+  const side=kx<W/2?1:-1;const nx=side>0?Math.min(W-22,W*.96):Math.max(22,W*.04);d+=` C${kx+R*2} ${ky+R*3} ${nx} ${ky+140} ${nx} ${ky+260}`;x=nx;y=ky+260});
+ if(!knots.length)d+=` C${x} ${fy-120} ${W/2} ${fy-90} ${W/2} ${fy}`;
  [r1,r2,rm].forEach(p=>p.setAttribute('d',d));RL=rm.getTotalLength();rm.setAttribute('stroke-dasharray',RL+' '+RL);ropeScroll()}
 function ropeScroll(){const H=document.documentElement.scrollHeight-innerHeight;let k=H>0?scrollY/H:1;k=Math.min(1,.05+k);const len=RL*k;rm.setAttribute('stroke-dashoffset',RL-len);
  const p=rm.getPointAtLength(len);ball.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${len*.8}) scale(${1-k*.6})`);
