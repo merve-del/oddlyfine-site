@@ -363,6 +363,12 @@ html.noscroll{overflow:hidden}
 .ilsel{display:none;font:800 15px 'Baloo 2';margin:0 0 12px}
 .ilsel select{display:block;width:100%;margin-top:4px;font:800 18px 'Baloo 2';color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:9px 12px;box-shadow:3px 3px 0 var(--ink)}
 .kcard{font:inherit;color:inherit;text-align:left;padding:0;cursor:pointer}.shlab{margin-top:22px}
+.kmugv{position:absolute;inset:0;z-index:3;background:#fff;display:grid;place-items:center;opacity:0;scale:.94;pointer-events:none;transition:opacity .35s,scale .5s cubic-bezier(.3,1.5,.5,1)}
+.kmugv img{width:92%;height:auto}.kmugv.hop{animation:khop .5s cubic-bezier(.3,1.6,.5,1)}
+.kar[data-v=kup] .kmugv{opacity:1;scale:1;pointer-events:auto}
+.kar[data-foto] .ktabs{grid-template-columns:1fr 1fr 1fr}.kar[data-foto] .ktabs::before{width:calc(33.3% - 3px)}
+.kar[data-foto][data-v=kup] .ktabs::before{translate:100% 0}.kar[data-foto][data-v=tis] .ktabs::before{translate:200% 0}
+.kar[data-foto] .kstage{background:#111}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="blob" style="width:420px;height:420px;background:#FFD23F;left:-120px;top:10vh" data-p=".12"></div>

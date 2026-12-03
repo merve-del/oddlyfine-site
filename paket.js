@@ -7,7 +7,8 @@ const cap=s=>s.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase();
 const TIS=[],KUP=[],STK=[];
 ORD.forEach(k=>{const L=LT[k];L.series.forEach(s=>{
   if(s.kar){s.laf.forEach((x,i)=>TIS.push({v:`${s.kar}_t${i+1}`,t:`${s.ad} · ${x.split(' / ')[1].replace(/\.$/,'')}`,img:`${s.kar}_t${i+1}.webp`}));
-    STK.push({v:'kar_'+s.kar,t:`${s.ad} serisi`,img:`${s.kar}_paket.webp`})}
+    STK.push({v:'kar_'+s.kar,t:`${s.ad} serisi`,img:`${s.kar}_paket.webp`});
+    if(s.foto)s.laf.forEach((x,i)=>KUP.push({v:`${s.kar}_${i+1}`,t:`${L.L} · ${s.n} · ${x.split(' / ')[1].replace(/\.$/,'')}`,k:`k_${s.kar}_${i+1}.jpg`,tag:'',one:1}))}
   if(s.st){KUP.push({v:s.st,t:`${L.L} · ${s.n}`,k:`k_${s.st}.jpg`,tag:`${L.L} · ${s.n.toLocaleLowerCase('tr')}`});
     if(s.sheet)STK.push({v:s.st,t:`${L.L} · ${s.n}`,img:s.sheet})}
   if(s.iller)STK.push({v:'il',t:`${L.L} · 81 il`,img:'il06.jpg'});
@@ -70,7 +71,7 @@ function draw(root){
  root.querySelector('.pksum').innerHTML=`<p class="plab">paketin</p><ul>${it.map(x=>`<li>${x}</li>`).join('')}</ul><p class="pkfi">Fiyat seçimine göre sepette çıkar.</p>`;
  save();
 }
-function mug(root){const o=by(KUP,S.kup),m=root.querySelector('.pkm');const ch=root.querySelector('.pkch');
+function mug(root){const o=by(KUP,S.kup),m=root.querySelector('.pkm');const ch=root.querySelector('.pkch');ch.parentNode.style.display=o.one?'none':'';
  // mug.js çipleri kupanın kutusunda arar: çipleri kutuya taşıyıp geri alıyoruz
  const hid=m.querySelector('.kchips');window.mugBox&&mugBox(m,{k:o.k,tag:o.tag});
  ch.innerHTML=hid.innerHTML.replace(/class="kchip/g,'class="kc2');ch.querySelectorAll('.kc2').forEach(c=>c.addEventListener('click',()=>{ch.querySelectorAll('.kc2').forEach(x=>x.classList.toggle('on',x===c));const hc=m.querySelector(`.kchip[data-i="${c.dataset.i}"]`);hc&&hc.click();pop(root,'.pkm')}))}
