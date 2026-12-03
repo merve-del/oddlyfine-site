@@ -138,6 +138,19 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 @keyframes steam{0%{transform:translateY(8px) scaleY(.6);opacity:0}50%{opacity:.85}100%{transform:translateY(-10px) scaleY(1);opacity:0}}
 @media(max-width:760px){.prod{grid-template-columns:1fr}.prod.flip .stage{order:0}.stage{aspect-ratio:1/1.05}}
 @media(prefers-reduced-motion:reduce){.fl,.mug i{animation:none}}
+
+/* kupa yapılandırıcı */
+.mugs{display:none}
+.mugs canvas.mugcv{position:absolute;left:-17%;top:-19%;width:134%;height:134%;display:block;filter:brightness(1.07) saturate(1.04)}
+#ilkn{color:var(--ink);font-size:1em}
+.mspin{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:800 14px 'Baloo 2';background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.mugbox.busy .mspin{opacity:1}
+.kchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.kchip{aspect-ratio:2.42;border:2px solid #d9d4e6;border-radius:12px;background-color:#fff;background-repeat:no-repeat;cursor:pointer;padding:0;transition:transform .15s,border-color .15s,box-shadow .15s}
+.kchip:hover{transform:translateY(-2px)}
+.kchip.on{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);outline:3px solid var(--c);outline-offset:-6px}
+.ilmug{margin-top:28px}
+.ilmug .stage{aspect-ratio:1}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="blob" style="width:420px;height:420px;background:#FFD23F;left:-120px;top:10vh" data-p=".12"></div>
@@ -153,4 +166,5 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 <div class="tab" id="tab" aria-label="alt menü"></div>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="mug.js"></script>
 </body></html>

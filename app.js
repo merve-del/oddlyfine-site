@@ -243,27 +243,33 @@ function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" hr
  return `<section class="hero"><div id="sign" aria-label="oddly fine: iplere asılı balon harfler. Harfe dokun, birbirine çarpsınlar. Aşağı çekince o harfin sayfası açılır."><svg></svg></div>
  <p class="motto"><span>kadim dertler, yeni sürüm.</span></p><p class="hint">harfe dokun ya da yana çek: birbirine çarpsınlar · aşağı çek: sayfası açılsın</p></section>
  <div class="wrap"><div class="doors">${doors}</div></div>`}
-const ROT=[-6,4,-3,7];
+const ROT=[-6,4,-3,7],KP='';
 function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
  const fl=[0,1,2].map(n=>`<img class="fl f${n}" src="${st(n)}" alt="" loading="lazy">`).join('');
  const peek=[0,1,2,3].map(n=>`<img src="${st(n)}" alt="${esc(s.n)} serisinden sticker" loading="lazy" style="--r:${ROT[n]}deg">`).join('');
- return `<div class="prod${j%2?' flip':''}" style="--c:${L.c}" data-v="sticker">
+ return `<div class="prod mugbox${j%2?' flip':''}" style="--c:${L.c}" data-v="sticker" data-k="${KP}k_${s.st}.jpg" data-tag="${L.L} · ${esc(s.n.toLowerCase())}">
  <div class="stage"><div class="paper"><img src="${s.sheet}" alt="${esc(s.n)} A3 sticker sayfası" loading="lazy"><span class="peel"></span></div>${fl}<span class="stamp">A3 · 11 sticker</span>
-  <div class="mugs" aria-hidden="true"><div class="mug"><img src="${st(1)}" alt=""><i></i><i></i><i></i></div><div class="mug m2"><img src="${st(3)}" alt=""></div></div></div>
+  <div class="mugs"><canvas class="mugcv" width="1000" height="1000" aria-label="${esc(s.n)} kupası önizlemesi"></canvas><span class="mspin">kupa hazırlanıyor…</span></div></div>
  <div class="info"><div class="ptabs" role="tablist"><button role="tab" data-v="sticker" aria-selected="true">✂ sticker</button><button role="tab" data-v="kupa" aria-selected="false">☕ kupa</button></div>
   <div class="pv pv-sticker"><h3>${esc(s.n)} <span>sticker sayfası</span></h3>
   <p class="quote">“${esc(h[0])}” <b>${esc(h[1])}</b></p>
   <ul class="specs"><li>A3 · 29,7 × 42 cm</li><li>11 kiss-cut sticker</li><li>vinil</li><li>tek tek soyulur</li></ul>
   <p class="plab">içinden çıkanlardan</p><div class="peek">${peek}</div>
   <div class="buy"><span class="price">yakında</span><span class="note">ilk baskı hazırlanıyor</span></div></div>
-  <div class="pv pv-kupa"><h3>${esc(s.n)} <span>kupa</span></h3><p class="quote">Bu serinin lafları yakında kupada da. Sabah kahvesi biraz daha idare etsin diye.</p>
-  <ul class="specs"><li>seramik kupa</li><li>tek laf ya da karışık</li></ul>
-  <div class="buy"><span class="price">yakında</span><span class="note">kupa makinesi ısınıyor</span></div></div></div></div>`}
+  <div class="pv pv-kupa"><h3>${esc(s.n)} <span>kupası</span></h3><p class="quote">Kupana hangi laf gelsin? <b>Etiketini seç.</b></p>
+  <p class="plab">etiket seçenekleri · 11</p><div class="kchips"></div>
+  <ul class="specs"><li>bembeyaz seramik</li><li>11 oz · standart kupa</li><li>tam renk baskı</li></ul>
+  <div class="buy"><span class="price">yakında</span><span class="note">kupa makinesi ısınıyor</span></div></div></div></div></div>`}
 function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.length],next=ORD[(i+1)%ORD.length];
  const ser=L.series.map((s,j)=>{if(s.iller){const IL=OF.iller;const p2=n=>String(n).padStart(2,'0');
   return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
   <div class="ilwrap"><div class="plates" role="list">${IL.map(([n,il],q)=>`<button class="pl${q?'':' on'}" data-n="${p2(n)}" data-il="${esc(il)}" role="listitem"><i>TR</i><b>${p2(n)}</b> ${esc(il)}</button>`).join('')}</div>
-  <figure class="ilfig"><img id="ilimg" src="il01.jpg" alt="01 Adana A3 sticker sayfası"><figcaption id="ilcap">01 Adana · A3 sayfa · 11 sticker</figcaption></figure></div></section>`}
+  <figure class="ilfig"><img id="ilimg" src="il01.jpg" alt="01 Adana A3 sticker sayfası"><figcaption id="ilcap">01 Adana · A3 sayfa · 11 sticker</figcaption></figure></div>
+  <div class="prod mugbox ilmug" id="ilmug" style="--c:${L.c}" data-v="kupa" data-k="${KP}k_il01.jpg" data-plate="01 Adana"><div class="stage"><div class="mugs"><canvas class="mugcv" width="1000" height="1000" aria-label="il kupası önizlemesi"></canvas><span class="mspin">kupa hazırlanıyor…</span></div></div>
+  <div class="info"><div class="pv pv-kupa"><h3><span id="ilkn">01 Adana</span> <span>kupası</span></h3><p class="quote">Yukarıdan ilini seç, sonra kupana gelecek etiketi seç.</p>
+  <p class="plab">etiket seçenekleri · 11</p><div class="kchips"></div>
+  <ul class="specs"><li>bembeyaz seramik</li><li>11 oz · standart kupa</li><li>tam renk baskı</li></ul>
+  <div class="buy"><span class="price">yakında</span><span class="note">81 ilin hepsi, her biri 11 etiketle</span></div></div></div></div></section>`}
   const sheet='';
   const prod=s.sheet?prodHTML(s,L,j):'';
   const cards=sheet+s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.sheet?'':(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join(''));
@@ -275,7 +281,7 @@ function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.le
  <p class="gdesc">${esc(L.game.d)}</p></section>${ser}
  <div class="next"><a class="back" href="#/${prev}" style="--c:${LT[prev].c}">← ${LT[prev].L}</a><a class="back" href="#/">ana sayfa</a><a class="back" href="#/${next}" style="--c:${LT[next].c}">${LT[next].L} →</a></div></div>`}
 
-document.addEventListener('click',e=>{const b=e.target.closest('.ptabs button');if(!b)return;const p=b.closest('.prod');p.dataset.v=b.dataset.v;p.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b))});
+document.addEventListener('click',e=>{const b=e.target.closest('.ptabs button');if(!b)return;const p=b.closest('.prod');p.dataset.v=b.dataset.v;p.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));if(b.dataset.v==='kupa'&&!p._mug){p._mug=1;window.mugBox&&mugBox(p)}});
 function route(){const h=location.hash;
  if(h.startsWith('#s-'))return;/* sayfa içi seri bağlantısı */
  const k=(h.match(/^#\/(\w)/)||[])[1];const ok=k&&LT[k];
@@ -283,10 +289,11 @@ function route(){const h=location.hash;
  document.querySelectorAll('#links a,#tab a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===(ok?'#/'+k:'#/')));
  scrollTo(0,0);buildSign();signEvents();game=ok?mountGame(k,LT[k].game.k):null;
  requestAnimationFrame(()=>{buildRope();cur.classList.remove('on')});
- view.querySelectorAll('img').forEach(im=>im.addEventListener('load',buildRope,{once:true}))}
+ view.querySelectorAll('img').forEach(im=>im.addEventListener('load',buildRope,{once:true}));window.mugWatch&&mugWatch(view)}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;document.querySelectorAll('.pl.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
  const img=document.getElementById('ilimg');img.src=`il${b.dataset.n}.jpg`;img.alt=`${b.dataset.n} ${b.dataset.il} A3 sticker sayfası`;document.getElementById('ilcap').textContent=`${b.dataset.n} ${b.dataset.il} · A3 sayfa · 11 sticker`;
+ const mb=document.getElementById('ilmug');if(mb){document.getElementById('ilkn').textContent=b.dataset.n+' '+b.dataset.il;mb.dataset.sel=mb.dataset.sel||0;window.mugBox&&mugBox(mb,{k:KP+'k_il'+b.dataset.n+'.jpg',plate:b.dataset.n+' '+b.dataset.il})}
  if(innerWidth<760)img.scrollIntoView({behavior:'smooth',block:'center'})});
 
 /* ---------- döngü ---------- */
