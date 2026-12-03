@@ -261,7 +261,7 @@ function karHTML(s,L,k,j){const P=s.laf.map(x=>x.split(' / '));const kp=n=>`${s.
   <p class="plab">laflar · ${P.length}</p><div class="klist">${P.map(([a,b],i)=>`<button class="${i?'':'on'}" data-i="${i}">${esc(b)}</button>`).join('')}</div>
   <ul class="specs vt-tas"><li>sticker 349 TL</li><li>kupa 549 TL</li><li>tişört 899 TL</li></ul><ul class="specs vt-tis"><li>%100 pamuk</li><li>S – XXL</li><li>sırtta karakter</li><li>göğüste küçük logo</li></ul>
   <div class="buy vt-tas"><span class="price">549 TL</span><span class="note">kupa · sticker sayfası 349 TL · sitemizden alırsan kargo bedava</span></div><div class="buy vt-tis"><span class="price">899 TL</span><span class="note">tişört · sitemizden alırsan kargo bedava</span></div></div></div>
- <div class="shelf">${P.map(([a,b],i)=>`<article class="card"><img src="${kp(i+1)}" alt="${esc(a+' '+b)}" loading="lazy"><div class="t"><b>${esc(b)}</b><i>${esc(s.ad)}</i></div></article>`).join('')}</div></section>`}
+ <p class="plab shlab">tüm laflar · dokun, yukarıda dene</p><div class="shelf">${P.map(([a,b],i)=>`<button class="card kcard" data-i="${i}"><img src="${kp(i+1)}" alt="${esc(a+' '+b)}" loading="lazy"><div class="t"><b>${esc(b)}</b><i>seç ↑</i></div></button>`).join('')}</div></section>`}
 function karSet(box,i){const ps=box.querySelectorAll('.kt p'),bs=box.querySelectorAll('.klist button');i=(i+ps.length)%ps.length;box.dataset.i=i;ps.forEach((p,q)=>p.classList.toggle('on',q===i));bs.forEach((b,q)=>b.classList.toggle('on',q===i));const tb=box.querySelector('.tb');if(tb)tb.src=`${box.dataset.kar}_t${i+1}.webp`;const im=box.querySelector(box.dataset.v==='tis'?'.ktis':'.kimg');im.classList.remove('hop');void im.offsetWidth;im.classList.add('hop')}
 document.addEventListener('click',e=>{const f=e.target.closest('.kflip');if(f){const box=f.closest('.kar');box.classList.toggle('front');f.textContent=box.classList.contains('front')?'sırtını gör ↻':'önünü gör ↻';return}
  const kt=e.target.closest('.ktabs button');if(kt){const box=kt.closest('.kar'),v=kt.dataset.v;if(box.dataset.v===v)return;box.dataset.v=v;box.classList.remove('front');box.querySelector('.kflip').textContent='önünü gör ↻';kt.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===kt));const t=kt.parentNode;t.classList.remove('sq');void t.offsetWidth;t.classList.add('sq');return}
@@ -298,7 +298,7 @@ function serList(k){const L=LT[k];return L.series.map((s,j)=>{if(s.iller){const 
   const prod=s.sheet?prodHTML(s,L,j):'';
   const cards=sheet+s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.sheet?'':(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join(''));
   return `<section class="series" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
-  ${prod}${(cards||!prod)?`<div class="shelf">`:'<div hidden>'}${cards||`<article class="card"><div class="soon">bu seri ilmek ilmek geliyor</div><div class="t"><b>Yakında</b><i>—</i></div></article>`}</div></section>`})}
+  ${prod}</section>`})}
 function cover(s,L){if(s.kar)return `${s.kar}_1.webp`;if(s.iller)return 'il06.jpg';if(s.sheet)return s.sheet;return (s.items[0]||[])[0]||''}
 function kinds(s){const r=[];if(s.sheet||s.kar||s.iller)r.push('✂');if(s.st||s.iller)r.push('☕');if(s.kar)r.push('👕');return r}
 function serCard(k,s,j){const L=LT[k],im=cover(s,L);
@@ -390,3 +390,5 @@ requestAnimationFrame(frame);
 document.addEventListener('click',e=>{const a=e.target.closest('a.pklink');if(a){e.preventDefault();document.getElementById('paket').scrollIntoView({behavior:'smooth'})}});
 
 document.addEventListener('change',e=>{const s=e.target.closest('.ilsel select');if(!s)return;const b=document.querySelector(`.pl[data-n="${s.value}"]`);b&&b.click()});
+
+document.addEventListener('click',e=>{const c=e.target.closest('.kcard');if(!c)return;const box=c.closest('.series').querySelector('.kar');karSet(box,+c.dataset.i);box.querySelector('.kstage').scrollIntoView({behavior:'smooth',block:'start'})});
