@@ -281,7 +281,19 @@ function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.le
  <p class="gdesc">${esc(L.game.d)}</p></section>${ser}
  <div class="next"><a class="back" href="#/${prev}" style="--c:${LT[prev].c}">← ${LT[prev].L}</a><a class="back" href="#/">ana sayfa</a><a class="back" href="#/${next}" style="--c:${LT[next].c}">${LT[next].L} →</a></div></div>`}
 
-document.addEventListener('click',e=>{const b=e.target.closest('.ptabs button');if(!b)return;const p=b.closest('.prod');p.dataset.v=b.dataset.v;p.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));if(b.dataset.v==='kupa'&&!p._mug){p._mug=1;window.mugBox&&mugBox(p)}});
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,POWS={kupa:['şlap!','yapıştı!','hop!'],sticker:['fırt!','geri döndü!','pıt!']};
+function stageFx(p,v){if(RM)return;const st=p.querySelector('.stage'),R=st.getBoundingClientRect(),tx=R.width*.5,ty=R.height*.56;
+ if(v==='kupa'){const src=p.querySelector('.fl.f0');if(src){const r=src.getBoundingClientRect(),c=src.cloneNode();c.className='flyst';c.style.cssText=`left:${r.left-R.left}px;top:${r.top-R.top}px;width:${r.width}px`;st.appendChild(c);
+  const dx=tx-(r.left-R.left)-r.width/2,dy=ty-(r.top-R.top)-r.height/2;
+  c.animate([{transform:'translate(0,0) rotate(-8deg) scale(1)'},{transform:`translate(${dx*.5}px,${dy*.5-R.height*.22}px) rotate(200deg) scale(.9)`,offset:.55},{transform:`translate(${dx}px,${dy}px) rotate(370deg) scale(.32)`}],{duration:720,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{c.remove();burst(st,tx,ty,v)}}else burst(st,tx,ty,v)}
+ else setTimeout(()=>burst(st,tx,R.height*.45,v),260)}
+function burst(st,x,y,v){const cols=['#FFD23F','#FF5E5B','#FF9EC4','#4D9DE0','#7BE0A0','#C4A7F5'];
+ for(let i=0;i<12;i++){const d=document.createElement('i');d.className='dot';d.style.cssText=`left:${x-6}px;top:${y-6}px;background:${cols[i%6]}`;st.appendChild(d);const a=i/12*Math.PI*2+Math.random()*.4,L=60+Math.random()*70;
+  d.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*L}px,${Math.sin(a)*L}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*L*1.2}px,${Math.sin(a)*L*1.2+20}px) scale(.2)`,opacity:0}],{duration:650+Math.random()*250,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>d.remove()}
+ const w=document.createElement('b');w.className='pow';const ws=POWS[v];w.textContent=ws[Math.random()*ws.length|0];w.style.cssText=`left:${x}px;top:${y-70}px`;st.appendChild(w);
+ w.animate([{transform:'scale(0) rotate(-20deg)',opacity:1},{transform:'scale(1.25) rotate(6deg)',offset:.35},{transform:'scale(1) rotate(-4deg)',opacity:1,offset:.75},{transform:'translateY(-24px) scale(.9)',opacity:0}],{duration:950,easing:'ease-out'}).onfinish=()=>w.remove()}
+document.addEventListener('click',e=>{const b=e.target.closest('.ptabs button');if(!b)return;const p=b.closest('.prod'),v=b.dataset.v;if(p.dataset.v===v)return;p.dataset.v=v;p.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ const t=b.parentNode;t.classList.remove('sq');void t.offsetWidth;t.classList.add('sq');stageFx(p,v);if(v==='kupa'&&!p._mug){p._mug=1;window.mugBox&&mugBox(p)}});
 function route(){const h=location.hash;
  if(h.startsWith('#s-'))return;/* sayfa içi seri bağlantısı */
  const k=(h.match(/^#\/(\w)/)||[])[1];const ok=k&&LT[k];

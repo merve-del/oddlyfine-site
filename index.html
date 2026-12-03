@@ -80,6 +80,10 @@ h1{font-size:clamp(40px,6vw,70px)}h2{font-size:clamp(30px,4.2vw,46px)}h3{font-si
 .next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:50px}
 footer{text-align:center;padding:70px 16px 130px;position:relative;z-index:3;font:800 22px 'Baloo 2'}
 #endknot{background:var(--paper);padding:0 12px;border-radius:12px}
+footer .soc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:0 0 26px;font:800 18px 'Baloo 2'}
+footer .soc a{color:var(--ink);text-decoration:none;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:7px 16px 4px;box-shadow:3px 3px 0 var(--ink);transition:translate .15s,box-shadow .15s,background .15s}
+footer .soc a:nth-of-type(1):hover{background:#FF9EC4}footer .soc a:nth-of-type(2):hover{background:#C4A7F5}footer .soc a:nth-of-type(3):hover{background:#4D9DE0}footer .soc a:nth-of-type(4):hover{background:#FF5E5B}
+footer .soc a:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--ink)}
 footer small{display:block;font:400 13px 'Nunito Sans',system-ui,sans-serif;color:#6d6680;margin-top:6px}
 .tab{display:none}
 @media(max-width:760px){.links{display:none}.tab{display:flex;position:fixed;left:8px;right:8px;bottom:8px;z-index:6;justify-content:space-between;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:5px}
@@ -114,9 +118,13 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 .stamp{position:absolute;right:14px;top:14px;font:800 15px/1 'Baloo 2';background:var(--yel);border:3px solid var(--ink);border-radius:999px;padding:7px 12px 5px;box-shadow:3px 3px 0 var(--ink);transform:rotate(6deg)}
 .info h3{font:800 clamp(26px,3.4vw,36px)/1.05 'Baloo 2';margin:14px 0 6px}.info h3 span{color:#6b6585;font-size:.62em}
 .quote{font-size:17px;margin:0 0 12px;color:#3b3654}.quote b{display:block;font:800 21px/1.2 'Baloo 2';color:var(--ink)}
-.ptabs{display:inline-flex;gap:4px;padding:4px;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
-.ptabs button{font:800 15px 'Baloo 2';border:0;border-radius:999px;padding:6px 14px 4px;background:transparent;color:var(--ink);cursor:pointer}
-.ptabs button[aria-selected=true]{background:var(--c);box-shadow:inset 0 0 0 2px var(--ink)}
+.ptabs{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);isolation:isolate}
+.ptabs::before{content:'';position:absolute;z-index:-1;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:var(--c);box-shadow:inset 0 0 0 2px var(--ink);transition:translate .45s cubic-bezier(.5,1.7,.5,.9)}
+.prod[data-v=kupa] .ptabs::before{translate:100% 0}
+.ptabs.sq::before{animation:squish .45s ease}
+@keyframes squish{40%{scale:1.35 .8}70%{scale:.9 1.1}}
+.ptabs button{font:800 15px 'Baloo 2';border:0;border-radius:999px;padding:6px 16px 4px;background:transparent;color:var(--ink);cursor:pointer;transition:scale .2s}
+.ptabs button:active{scale:.92}
 .specs{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 14px}
 .specs li{font:700 13px 'Nunito Sans',system-ui,sans-serif;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 11px}
 .plab{font:800 13px 'Nunito Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#6b6585;margin:0 0 6px}
@@ -126,10 +134,24 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 .buy{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .price{font:800 20px/1 'Baloo 2';background:var(--yel);border:3px solid var(--ink);border-radius:14px;padding:10px 18px 7px;box-shadow:4px 4px 0 var(--ink)}
 .note{font-size:14px;color:#6b6585}
-.pv-kupa,.mugs{display:none}
-.prod[data-v=kupa] .pv-sticker,.prod[data-v=kupa] .paper,.prod[data-v=kupa] .fl,.prod[data-v=kupa] .stamp{display:none}
-.prod[data-v=kupa] .pv-kupa{display:block}.prod[data-v=kupa] .mugs{display:flex}
-.mugs{position:absolute;inset:0;align-items:flex-end;justify-content:center;gap:9%;padding-bottom:17%}
+.pv-kupa{display:none}
+.prod[data-v=kupa] .pv-sticker{display:none}
+.prod[data-v=kupa] .pv-kupa{display:block;animation:pvin .45s cubic-bezier(.3,1.5,.5,1)}
+.prod[data-v=sticker] .pv-sticker{animation:pvin .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pvin{from{opacity:0;translate:0 14px}}
+/* sticker -> kupa sahnesi */
+.paper,.stamp{transition:translate .6s cubic-bezier(.6,-.3,.4,1.3),rotate .6s,opacity .45s,scale .6s}
+.fl{transition:translate .65s cubic-bezier(.6,-.2,.3,1),scale .65s,rotate .65s,opacity .5s}
+.prod[data-v=kupa] .paper{translate:0 115%;rotate:-24deg;scale:.75;opacity:0;pointer-events:none}
+.prod[data-v=kupa] .stamp{translate:140% -40%;rotate:40deg;opacity:0}
+.prod[data-v=kupa] .fl{scale:.12;rotate:540deg;opacity:0}
+.prod[data-v=kupa] .fl.f0{translate:90% 150%}.prod[data-v=kupa] .fl.f1{translate:-90% 30%}.prod[data-v=kupa] .fl.f2{translate:90% -110%}
+.prod[data-v=sticker] .paper{transition-delay:.15s}
+.mugs{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:9%;padding-bottom:17%;opacity:0;translate:0 45%;scale:.6;pointer-events:none;transition:translate .5s cubic-bezier(.5,-.4,.6,1),scale .5s,opacity .3s}
+.prod[data-v=kupa] .mugs{opacity:1;translate:0 0;scale:1;pointer-events:auto;transition:translate .7s cubic-bezier(.25,1.7,.45,1) .28s,scale .7s cubic-bezier(.25,1.7,.45,1) .28s,opacity .25s .28s}
+.pow{position:absolute;z-index:5;font:800 clamp(26px,4vw,40px)/1 'Baloo 2';color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;pointer-events:none;translate:-50% -50%}
+.dot{position:absolute;z-index:4;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);pointer-events:none}
+.flyst{position:absolute;z-index:6;pointer-events:none;filter:drop-shadow(0 6px 8px #1e1b2e55)}
 .mug{position:relative;width:34%;aspect-ratio:.86;background:#fff;border:3px solid var(--ink);border-radius:10px 10px 28px 28px;box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center}
 .mug::after{content:'';position:absolute;right:-30%;top:22%;width:30%;height:44%;border:3px solid var(--ink);border-left:0;border-radius:0 40px 40px 0;background:transparent}
 .mug img{width:88%}.mug.m2{width:27%;transform:rotate(4deg)}
@@ -137,10 +159,9 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 .mug i:nth-child(2){left:30%}.mug i:nth-child(3){left:48%;animation-delay:-.9s}.mug i:nth-child(4){left:66%;animation-delay:-1.7s}
 @keyframes steam{0%{transform:translateY(8px) scaleY(.6);opacity:0}50%{opacity:.85}100%{transform:translateY(-10px) scaleY(1);opacity:0}}
 @media(max-width:760px){.prod{grid-template-columns:1fr}.prod.flip .stage{order:0}.stage{aspect-ratio:1/1.05}}
-@media(prefers-reduced-motion:reduce){.fl,.mug i{animation:none}}
+@media(prefers-reduced-motion:reduce){.fl,.mug i{animation:none}.paper,.fl,.mugs,.stamp,.ptabs::before{transition:none!important}}
 
 /* kupa yapılandırıcı */
-.mugs{display:none}
 .mugs canvas.mugcv{position:absolute;left:-17%;top:-19%;width:134%;height:134%;display:block;filter:brightness(1.07) saturate(1.04)}
 #ilkn{color:var(--ink);font-size:1em}
 .mspin{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:800 14px 'Baloo 2';background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -163,7 +184,7 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 <div id="curtain"></div>
 <nav><a class="brand" href="#/">oddly <b>fine</b></a><div class="links" id="links"></div></nav>
 <main id="view"></main>
-<footer><span id="endknot">ip burada bitti. biz iyi-ish'iz.</span><small>oddlyfine.art · espri basıyoruz. · taslak: ürünler ve fiyatlar örnek</small></footer>
+<footer><div class="soc"><span>bizi takip et:</span><a href="https://www.instagram.com/oddlyfine.art/" target="_blank" rel="noopener">instagram</a><a href="https://www.threads.com/@oddlyfine.art" target="_blank" rel="noopener">threads</a><a href="https://x.com/oddlyfine_art" target="_blank" rel="noopener">x</a><a href="https://www.pinterest.com/oddlyfineart/" target="_blank" rel="noopener">pinterest</a></div><span id="endknot">ip burada bitti. biz iyi-ish'iz.</span><small>oddlyfine.art · espri basıyoruz. · taslak: ürünler ve fiyatlar örnek</small></footer>
 <div class="tab" id="tab" aria-label="alt menü"></div>
 <script src="data.js"></script>
 <script src="app.js"></script>
