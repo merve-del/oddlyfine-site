@@ -247,7 +247,7 @@ function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" hr
 function karHTML(s,L,k,j){const P=s.laf.map(x=>x.split(' / '));const kp=n=>`${s.kar}_${n}.webp`;
  return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${s.kc}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p><span class="trend">yeni karakter serisi</span></div></div>
  <div class="kar" style="--kc:${s.kc}" data-i="0"><div class="kstage" tabindex="0" aria-label="${esc(s.ad)}: lafı değiştirmek için dokun">
-  <div class="kt">${P.map(([a,b],i)=>`<p class="${i?'':'on'}"><small>${esc(a)}</small><b>${esc(b)}</b></p>`).join('')}</div>
+  <div class="kt">${P.map(([a,b],i)=>`<p class="${i?'':'on'}"><small>${esc(a)}</small><b style="--n:${b.length}">${esc(b)}</b></p>`).join('')}</div>
   <img class="kimg" src="${s.kar}.webp" alt="${esc(s.ad)}"><span class="ksig">oddlyfine.art</span><span class="ktap">dokun · sıradaki laf ↻</span></div>
   <div class="info"><h3>${esc(s.ad)} <span>serisi</span></h3><p class="quote">Her lafı ayrı bir tasarım. <b>Sticker, kupa ya da tişört; sen seç.</b></p>
   <p class="plab">laflar · ${P.length}</p><div class="klist">${P.map(([a,b],i)=>`<button class="${i?'':'on'}" data-i="${i}">${esc(b)}</button>`).join('')}</div>
