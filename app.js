@@ -246,10 +246,10 @@ function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" hr
  <div class="plist">
   <article class="pc" style="--c:#FF9EC4"><span class="pi">✂</span><h3>A3 sticker sayfası</h3><p>Bir serinin ~10 sticker'ı tek sayfada, kesimli.</p><b>349 TL</b></article>
   <article class="pc" style="--c:#4D9DE0"><span class="pi">☕</span><h3>Kupa</h3><p>Bembeyaz 11 oz seramik, etiketini sen seç.</p><b>549 TL</b></article>
-  <article class="pc best" style="--c:#7BE0A0"><span class="pi">🎁</span><h3>Özel gün paketi</h3><p>Kupa + A3 sticker sayfası, kraft zarfta, kişiye özel not kartıyla. Yılbaşı, sevgililer günü, doğum günü.</p><b>799 TL</b><i>hediyelik</i></article>
   <article class="pc" style="--c:#FF966E"><span class="pi">👕</span><h3>Tişört</h3><p>%100 pamuk, kalın kumaş. Karakter sırtta, küçük "oddly fine" göğüste.</p><b>899 TL</b></article>
  </div>
- <p class="pnote">Haftanın liderlerine o haftanın etiketleri hediye. Oyunlar her harf sayfasında.</p></section></div>`}
+ <p class="pnote">Hediye mi arıyorsun? <a href="#paket" class="pklink">Özel gün paketini kendin karıştır ↓</a> · Haftanın liderlerine o haftanın etiketleri hediye.</p></section>
+ <section class="paket" id="paket"></section></div>`}
 
 function karHTML(s,L,k,j){const P=s.laf.map(x=>x.split(' / '));const kp=n=>`${s.kar}_${n}.webp`;
  return `<section class="series${j?'':' act'}" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${s.kc}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p><span class="trend">yeni karakter serisi</span></div></div>
@@ -323,11 +323,11 @@ function burst(st,x,y,v){const cols=['#FFD23F','#FF5E5B','#FF9EC4','#4D9DE0','#7
 document.addEventListener('click',e=>{const b=e.target.closest('.prod .ptabs button');if(!b)return;const p=b.closest('.prod'),v=b.dataset.v;if(p.dataset.v===v)return;p.dataset.v=v;p.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
  const t=b.parentNode;t.classList.remove('sq');void t.offsetWidth;t.classList.add('sq');stageFx(p,v);if(v==='kupa'&&!p._mug){p._mug=1;window.mugBox&&mugBox(p)}});
 function route(){const h=location.hash;
- if(h.startsWith('#s-'))return;/* sayfa içi seri bağlantısı */
+ if(h.startsWith('#s-')||h==='#paket')return;/* sayfa içi seri bağlantısı */
  const k=(h.match(/^#\/(\w)/)||[])[1];const ok=k&&LT[k];
  view.innerHTML=ok?page(k):home();document.title=ok?`oddly fine · ${LT[k].L}`:'oddly fine · kadim dertler, yeni sürüm.';
  document.querySelectorAll('#links a,#tab a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===(ok?'#/'+k:'#/')));
- scrollTo(0,0);document.documentElement.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');buildSign();signEvents();game=ok?mountGame(k,LT[k].game.k):null;
+ scrollTo(0,0);document.documentElement.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');buildSign();signEvents();window.paketMount&&paketMount();game=ok?mountGame(k,LT[k].game.k):null;
  requestAnimationFrame(()=>{buildRope();cur.classList.remove('on')});
  view.querySelectorAll('img').forEach(im=>im.addEventListener('load',buildRope,{once:true}));window.mugWatch&&mugWatch(view)}
 addEventListener('hashchange',route);
@@ -360,3 +360,5 @@ let tx0=null,ty0=0;
 document.addEventListener('touchstart',e=>{if(!MOB()||!e.target.closest('.sers')||e.target.closest('.plates,.shelf,.klist,.peek,.kchips,canvas,.sbar')){tx0=null;return}tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;
  if(Math.abs(dx)>70&&Math.abs(dy)<45){const w=document.querySelector('.sers');if(w)setSer(+w.dataset.j+(dx<0?1:-1))}},{passive:true});
+
+document.addEventListener('click',e=>{const a=e.target.closest('a.pklink');if(a){e.preventDefault();document.getElementById('paket').scrollIntoView({behavior:'smooth'})}});
