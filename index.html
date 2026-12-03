@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>oddly fine · kadim dertler, yeni sürüm.</title>
+<meta name="description" content="oddly fine: sticker, tişört ve laf. kadim dertler, yeni sürüm. espri basıyoruz.">
+<meta property="og:title" content="oddly fine"><meta property="og:description" content="kadim dertler, yeni sürüm. sticker · tişört · laf">
+<meta property="og:image" content="https://oddlyfine.art/og.png"><meta property="og:url" content="https://oddlyfine.art">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700;900&family=Press+Start+2P&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kahkahalı, oyuncu, katman katman bir illüstrasyon dünyası
+   IDEA: sitenin kendisi bir yumak: logodaki ip çözülüp dolaşıyor; her harf bir kapı, her kapının ardında o harfin serileri
+   PICTURE: iplere asılı balon harfler (çekince sayfası açılır) + akan ince iplikler + sayfa boyu ip
+   COLOUR: krem kâğıt, mürekkep lacivert, mercan ip; harf renkleri vurgu; oyunlar tek renk
+   LAYOUT: ana sayfa = harf kapıları; harf sayfası = oyun bandı + seriler (ürün + laf kartları) */
+:root{color-scheme:light;--ink:#1E1B2E;--paper:#FFF8EA;--cream:#FFF4DC;--coral:#FF5E5B;--yel:#FFD23F;--pink:#FF9EC4;--lila:#B79CF5;--blue:#4D9DE0;--green:#6FDDA0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;pointer-events:none}
+#rope{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:visible}
+main,nav,footer{position:relative;z-index:2}
+nav{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(4vw,14px);background:#fff8eaee;backdrop-filter:blur(6px);border-bottom:3px solid var(--ink);z-index:5}
+.brand{font:800 24px 'Baloo 2';color:var(--ink);text-decoration:none;white-space:nowrap}.brand b{color:var(--coral)}
+.links{display:flex;gap:6px}
+.links a{display:grid;place-items:center;width:40px;height:40px;font:800 22px/1 'Baloo 2';color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-decoration:none;border:3px solid var(--ink);border-radius:50%;background:var(--c);box-shadow:2px 2px 0 var(--ink);transition:transform .2s}
+.links a:hover,.links a[aria-current]{transform:translateY(-3px) rotate(-8deg)}
+.links a[aria-current]{box-shadow:2px 5px 0 var(--ink)}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 0 10px}
+#sign{width:min(1100px,100%);height:clamp(300px,52vw,560px);position:relative;touch-action:pan-y}
+#sign svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sign image{cursor:grab}
+.motto{font:800 clamp(22px,3vw,34px)/1.1 'Baloo 2';text-align:center;margin:8px 16px 0}
+.motto span{background:var(--yel);border:3px solid var(--ink);border-radius:12px;padding:0 10px;display:inline-block;transform:rotate(-2deg)}
+.hint{font:700 15px 'Nunito Sans';color:#6d6680;margin-top:10px;text-align:center}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+.sec{padding:clamp(36px,6vw,80px) 0 10px;position:relative}
+.knot{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.badge{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:800 62px/1 'Baloo 2';color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--c);text-decoration:none}
+.badge.sm{width:64px;height:64px;font-size:27px;-webkit-text-stroke:2.5px var(--ink)}
+h1,h2,h3{font-family:'Baloo 2';font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,6vw,70px)}h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:clamp(24px,3vw,32px)}
+.sub{margin:2px 0 0;font-size:17px;color:#4a4560;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:800 14px 'Baloo 2';border:2px solid var(--ink);border-radius:999px;padding:0 10px;background:#fff}
+/* ana sayfa: harf kapıları */
+.doors{display:flex;flex-direction:column;gap:clamp(40px,7vw,90px);padding:30px 0 20px}
+.door{display:flex;align-items:center;gap:22px;text-decoration:none;color:inherit;max-width:640px;background:#ffffffcc;border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:18px 22px;transition:transform .25s}
+.door:nth-child(even){margin-left:auto;flex-direction:row-reverse;text-align:right}.door:nth-child(even) .chips{justify-content:flex-end}
+.door:hover{transform:rotate(-1deg) translateY(-4px)}
+.door .go{font:10px/1.6 'Press Start 2P';margin-top:8px;display:inline-block}
+/* oyun */
+.game{background:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;position:relative}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;border-bottom:3px dashed var(--ink);font:10px/1.6 'Press Start 2P',monospace}
+.game canvas{display:block;width:100%;height:240px;cursor:pointer;touch-action:none}
+.gdesc{font-size:14px;color:#4a4560;margin:10px 4px 0}
+.pad{display:none;gap:8px;justify-content:center;padding:8px;border-top:3px dashed var(--ink)}
+.pad button{width:54px;height:44px;font:12px 'Press Start 2P';background:#fff;border:3px solid var(--ink);border-radius:10px;color:var(--ink)}
+@media(pointer:coarse){.pad.on{display:flex}}
+/* seriler */
+.series{padding-top:clamp(40px,6vw,70px)}
+.trend{display:inline-block;font:700 13px 'Nunito Sans';background:var(--ink);color:var(--paper);border-radius:8px;padding:2px 9px;margin-top:8px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:980px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;transition:transform .25s;display:flex;flex-direction:column}
+.card:hover{transform:rotate(-1.2deg) translateY(-4px)}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:3px solid var(--ink)}
+.card .t{padding:10px 12px 12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:auto}
+.card b{font:800 18px/1.15 'Baloo 2'}
+.card i{font:900 14px 'Nunito Sans';font-style:normal;white-space:nowrap;background:var(--yel);border:2px solid var(--ink);border-radius:8px;padding:0 7px}
+.laf{aspect-ratio:1;display:grid;place-items:center;padding:16px;border-bottom:3px solid var(--ink);background:var(--c);position:relative;overflow:hidden}
+.laf span{display:block;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;font:800 clamp(17px,2vw,22px)/1.12 'Baloo 2';text-align:center;transform:rotate(var(--r));box-shadow:0 0 0 6px #fff,0 0 0 9px var(--ink)}
+.laf s{text-decoration-thickness:3px;text-decoration-color:var(--coral)}
+.laf em{position:absolute;right:8px;top:8px;font:8px/1.4 'Press Start 2P';font-style:normal;background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:2px 5px}
+.soon{aspect-ratio:1;display:grid;place-items:center;border-bottom:3px dashed var(--ink);font:28px 'Shadows Into Light Two';color:#6d6680;text-align:center;padding:14px;background:repeating-linear-gradient(-45deg,#fff,#fff 10px,var(--cream) 10px,var(--cream) 20px)}
+.back{display:inline-block;margin-top:24px;font:800 18px 'Baloo 2';color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:4px 14px;background:#fff;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:50px}
+footer{text-align:center;padding:60px 16px 120px;font:800 22px 'Baloo 2'}
+footer small{display:block;font:400 13px 'Nunito Sans';color:#6d6680;margin-top:6px}
+.tab{display:none}
+@media(max-width:760px){.links{display:none}.tab{display:flex;position:fixed;left:8px;right:8px;bottom:8px;z-index:6;justify-content:space-between;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);padding:5px}
+ .tab a{display:grid;place-items:center;flex:1;height:42px;border-radius:12px}.tab a[aria-current]{background:var(--c)}
+ .badge{width:72px;height:72px;font-size:46px}.badge.sm{width:54px;height:54px;font-size:28px}
+ .door{padding:14px 16px;gap:14px}}
+#curtain{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--c,#FFD23F);clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .45s ease-in}
+#curtain.on{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="blob" style="width:420px;height:420px;background:#FFD23F;left:-120px;top:10vh" data-p=".12"></div>
+<div class="blob" style="width:380px;height:380px;background:#FF9EC4;right:-100px;top:45vh" data-p="-.08"></div>
+<div class="blob" style="width:320px;height:320px;background:#B79CF5;left:30vw;top:80vh" data-p=".18"></div>
+<svg id="rope" aria-hidden="true"><defs><mask id="rm"><path id="rmask" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></mask></defs>
+<g mask="url(#rm)"><path id="r1" fill="none" stroke="#1E1B2E" stroke-width="7" stroke-linecap="round"/><path id="r2" fill="none" stroke="#FF5E5B" stroke-width="3.5" stroke-dasharray="14 10" stroke-linecap="round"/></g>
+<g id="ball"><circle r="20" fill="#FF5E5B" stroke="#1E1B2E" stroke-width="3.5"/><path d="M-16 -8Q0 -24 16 -6M-18 2Q0 -14 18 4M-14 12Q0 -2 14 13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></g></svg>
+<div id="curtain"></div>
+<nav><a class="brand" href="#/">oddly <b>fine</b></a><div class="links" id="links"></div></nav>
+<main id="view"></main>
+<footer><span id="endknot">ip burada bitti. biz iyi-ish'iz.</span><small>oddlyfine.art · espri basıyoruz. · taslak: ürünler ve fiyatlar örnek</small></footer>
+<div class="tab" id="tab" aria-label="alt menü"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
