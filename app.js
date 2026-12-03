@@ -243,6 +243,20 @@ function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" hr
  return `<section class="hero"><div id="sign" aria-label="oddly fine: iplere asılı balon harfler. Harfe dokun, birbirine çarpsınlar. Aşağı çekince o harfin sayfası açılır."><svg></svg></div>
  <p class="motto"><span>kadim dertler, yeni sürüm.</span></p><p class="hint">harfe dokun ya da yana çek: birbirine çarpsınlar · aşağı çek: sayfası açılsın</p></section>
  <div class="wrap"><div class="doors">${doors}</div></div>`}
+
+function karHTML(s,L,k,j){const P=s.laf.map(x=>x.split(' / '));const kp=n=>`${s.kar}_${n}.webp`;
+ return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${s.kc}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p><span class="trend">yeni karakter serisi</span></div></div>
+ <div class="kar" style="--kc:${s.kc}" data-i="0"><div class="kstage" tabindex="0" aria-label="${esc(s.ad)}: lafı değiştirmek için dokun">
+  <div class="kt">${P.map(([a,b],i)=>`<p class="${i?'':'on'}"><small>${esc(a)}</small><b>${esc(b)}</b></p>`).join('')}</div>
+  <img class="kimg" src="${s.kar}.webp" alt="${esc(s.ad)}"><span class="ksig">oddlyfine.art</span><span class="ktap">dokun · sıradaki laf ↻</span></div>
+  <div class="info"><h3>${esc(s.ad)} <span>serisi</span></h3><p class="quote">Her lafı ayrı bir tasarım. <b>Sticker, kupa ya da tişört; sen seç.</b></p>
+  <p class="plab">laflar · ${P.length}</p><div class="klist">${P.map(([a,b],i)=>`<button class="${i?'':'on'}" data-i="${i}">${esc(b)}</button>`).join('')}</div>
+  <ul class="specs"><li>sticker 349 TL</li><li>kupa 549 TL</li><li>tişört yakında</li></ul>
+  <div class="buy"><span class="price">549 TL</span><span class="note">kupa · sitemizden alırsan kargo bedava</span></div></div></div>
+ <div class="shelf">${P.map(([a,b],i)=>`<article class="card"><img src="${kp(i+1)}" alt="${esc(a+' '+b)}" loading="lazy"><div class="t"><b>${esc(b)}</b><i>${esc(s.ad)}</i></div></article>`).join('')}</div></section>`}
+function karSet(box,i){const ps=box.querySelectorAll('.kt p'),bs=box.querySelectorAll('.klist button');i=(i+ps.length)%ps.length;box.dataset.i=i;ps.forEach((p,q)=>p.classList.toggle('on',q===i));bs.forEach((b,q)=>b.classList.toggle('on',q===i));const im=box.querySelector('.kimg');im.classList.remove('hop');void im.offsetWidth;im.classList.add('hop')}
+document.addEventListener('click',e=>{const b=e.target.closest('.klist button');if(b){karSet(b.closest('.kar'),+b.dataset.i);return}const st=e.target.closest('.kstage');if(st){const box=st.closest('.kar');karSet(box,+box.dataset.i+1)}});
+document.addEventListener('keydown',e=>{const st=e.target.closest&&e.target.closest('.kstage');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const box=st.closest('.kar');karSet(box,+box.dataset.i+1)}});
 const ROT=[-6,4,-3,7],KP='';
 function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
  const fl=[0,1,2].map(n=>`<img class="fl f${n}" src="${st(n)}" alt="" loading="lazy">`).join('');
@@ -270,6 +284,7 @@ function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.le
   <p class="plab">etiket seçenekleri · 11</p><div class="kchips"></div>
   <ul class="specs"><li>bembeyaz seramik</li><li>11 oz · standart kupa</li><li>tam renk baskı</li></ul>
   <div class="buy"><span class="price">549 TL</span><span class="note">sitemizden alırsan kargo bedava</span></div></div></div></div></section>`}
+  if(s.kar)return karHTML(s,L,k,j);
   const sheet='';
   const prod=s.sheet?prodHTML(s,L,j):'';
   const cards=sheet+s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.sheet?'':(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join(''));

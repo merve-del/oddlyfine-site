@@ -173,6 +173,27 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 .ilmug{margin-top:28px}
 .ilmug .stage{aspect-ratio:1}
 .price s{font-size:.72em;color:#8a84a0;margin-right:6px;text-decoration-thickness:2px}
+
+/* karakter serileri */
+@font-face{font-family:Imza;src:url(yellowtail.woff2) format('woff2');font-display:swap}
+.kar{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);margin-top:22px;align-items:center}
+.kstage{position:relative;aspect-ratio:4/5;border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:var(--kc);cursor:pointer;outline:none}
+.kstage:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.kt{position:absolute;left:7%;right:7%;top:6%;height:26%}
+.kt p{position:absolute;inset:0;margin:0;opacity:0;translate:0 16px;transition:opacity .35s,translate .45s cubic-bezier(.3,1.6,.5,1)}
+.kt p.on{opacity:1;translate:0 0}
+.kt small{display:block;font:800 clamp(15px,2.3vw,28px)/1.1 'Baloo 2';color:var(--ink)}
+.kt b{display:block;font:800 clamp(32px,5vw,60px)/1 'Baloo 2';color:var(--ink);letter-spacing:-.01em}
+.kimg{position:absolute;left:50%;bottom:0;max-width:84%;max-height:66%;translate:-50% 0;filter:drop-shadow(0 10px 14px #1e1b2e40);transform-origin:50% 100%}
+.kimg.hop{animation:khop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes khop{0%{transform:scale(1,1)}30%{transform:scale(1.06,.9)}60%{transform:scale(.97,1.05) translateY(-10px)}100%{transform:scale(1,1)}}
+.ksig{position:absolute;right:5%;bottom:3.5%;font:400 clamp(20px,2.8vw,34px)/1 Imza,cursive;color:#000}
+.ktap{position:absolute;left:12px;bottom:12px;font:800 12px 'Baloo 2';background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 10px 1px;opacity:.85}
+.klist{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.klist button{font:800 15px 'Baloo 2';background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 13px 3px;cursor:pointer;transition:translate .15s,box-shadow .15s}
+.klist button.on{background:var(--kc);box-shadow:3px 3px 0 var(--ink);translate:-2px -2px}
+@media(max-width:760px){.kar{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.kimg.hop{animation:none}.kt p{transition:none}}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="blob" style="width:420px;height:420px;background:#FFD23F;left:-120px;top:10vh" data-p=".12"></div>
