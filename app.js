@@ -286,7 +286,7 @@ function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
   <div class="buy"><span class="price">549 TL</span><span class="note">sitemizden alırsan kargo bedava</span></div></div></div></div>`}
 function serList(k){const L=LT[k];return L.series.map((s,j)=>{if(s.iller){const IL=OF.iller;const p2=n=>String(n).padStart(2,'0');
   return `<section class="series" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
-  <div class="ilwrap"><div class="plates" role="list">${IL.map(([n,il],q)=>`<button class="pl${q?'':' on'}" data-n="${p2(n)}" data-il="${esc(il)}" role="listitem"><i>TR</i><b>${p2(n)}</b> ${esc(il)}</button>`).join('')}</div>
+  <div class="ilwrap"><label class="ilsel">ilini seç<select>${IL.map(([n,il])=>`<option value="${p2(n)}">${p2(n)} ${esc(il)}</option>`).join('')}</select></label><div class="plates" role="list">${IL.map(([n,il],q)=>`<button class="pl${q?'':' on'}" data-n="${p2(n)}" data-il="${esc(il)}" role="listitem"><i>TR</i><b>${p2(n)}</b> ${esc(il)}</button>`).join('')}</div>
   <figure class="ilfig"><img id="ilimg" src="il01.jpg" alt="01 Adana A3 sticker sayfası"><figcaption id="ilcap">01 Adana · A3 sayfa · 11 sticker</figcaption></figure></div>
   <div class="prod mugbox ilmug" id="ilmug" style="--c:${L.c}" data-v="kupa" data-k="${KP}k_il01.jpg" data-plate="01 Adana"><div class="stage"><div class="mugs"><canvas class="mugcv" width="1000" height="1000" aria-label="il kupası önizlemesi"></canvas><span class="mspin">kupa hazırlanıyor…</span></div></div>
   <div class="info"><div class="pv pv-kupa"><h3><span id="ilkn">01 Adana</span> <span>kupası</span></h3><p class="quote">Yukarıdan ilini seç, sonra kupana gelecek etiketi seç.</p>
@@ -373,10 +373,10 @@ function route(){const h=location.hash;
  requestAnimationFrame(()=>{buildRope();cur.classList.remove('on')});
  view.querySelectorAll('img').forEach(im=>im.addEventListener('load',buildRope,{once:true}));window.mugWatch&&mugWatch(view)}
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;document.querySelectorAll('.pl.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;document.querySelectorAll('.pl.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const ss=document.querySelector('.ilsel select');if(ss)ss.value=b.dataset.n;
  const img=document.getElementById('ilimg');img.src=`il${b.dataset.n}.jpg`;img.alt=`${b.dataset.n} ${b.dataset.il} A3 sticker sayfası`;document.getElementById('ilcap').textContent=`${b.dataset.n} ${b.dataset.il} · A3 sayfa · 11 sticker`;
  const mb=document.getElementById('ilmug');if(mb){document.getElementById('ilkn').textContent=b.dataset.n+' '+b.dataset.il;mb.dataset.sel=mb.dataset.sel||0;window.mugBox&&mugBox(mb,{k:KP+'k_il'+b.dataset.n+'.jpg',plate:b.dataset.n+' '+b.dataset.il})}
- if(innerWidth<760)img.scrollIntoView({behavior:'smooth',block:'center'})});
+ });
 
 /* ---------- döngü ---------- */
 function frame(t){bgDraw(t);signStep(t);if(game&&game.vis){game.x.clearRect(0,0,game.w,game.h);const s=game.E.step(game);if(game.hud&&s)game.hud.textContent=s}requestAnimationFrame(frame)}
@@ -388,3 +388,5 @@ requestAnimationFrame(frame);
 
 
 document.addEventListener('click',e=>{const a=e.target.closest('a.pklink');if(a){e.preventDefault();document.getElementById('paket').scrollIntoView({behavior:'smooth'})}});
+
+document.addEventListener('change',e=>{const s=e.target.closest('.ilsel select');if(!s)return;const b=document.querySelector(`.pl[data-n="${s.value}"]`);b&&b.click()});

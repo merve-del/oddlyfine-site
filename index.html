@@ -244,7 +244,7 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
  .shelf{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:16px -14px 0;padding:4px 14px 12px;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}
  .shelf>.card{flex:0 0 62%;scroll-snap-align:center}.shelf>.card.a3{flex-basis:80%}
  .klist{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:none}.klist button{flex:none;white-space:nowrap}
- .plates{flex-wrap:nowrap;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);overflow-x:auto;max-height:none!important}
+ .plates{display:none!important}.ilsel{display:block!important}
  .peek,.plab.pk{display:none}
  .prod .info h3,.kar .info h3{margin-top:10px}
  .doors{gap:16px}.door .chips{display:none}
@@ -360,6 +360,8 @@ html.noscroll{overflow:hidden}
 .ukim.tisort img{object-fit:cover;object-position:50% 30%}
 .ukim.kupa{background:color-mix(in srgb,var(--c) 35%,#fff)}
 .ukim.pk{display:grid;place-content:center;text-align:center;font-size:64px;background:var(--c)}.ukim.pk b{display:block;font:800 18px 'Baloo 2'}
+.ilsel{display:none;font:800 15px 'Baloo 2';margin:0 0 12px}
+.ilsel select{display:block;width:100%;margin-top:4px;font:800 18px 'Baloo 2';color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:9px 12px;box-shadow:3px 3px 0 var(--ink)}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="blob" style="width:420px;height:420px;background:#FFD23F;left:-120px;top:10vh" data-p=".12"></div>
