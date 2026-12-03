@@ -30,6 +30,7 @@ async function texture(sheet,ri,tag,plate){
   try{await document.fonts.load("800 44px 'Baloo 2'")}catch(e){}
   const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d');
   g.fillStyle='#fff';g.fillRect(0,0,TW,TH);
+  if(/(^|\/)w_/.test(sheet)){g.drawImage(sh,0,0,TW,TH);return g.getImageData(0,0,TW,TH).data}
   const [rx,ry,rw,rh]=RECTS[ri],W=sh.naturalWidth,H=sh.naturalHeight;
   const sw=rw*W,shh=rh*H,s=Math.min(880/sw,350/shh),dw=sw*s,dh=shh*s;
   const cx=UC*TW,dy=TH*0.40-dh/2;
