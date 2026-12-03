@@ -20,10 +20,9 @@ function modal(){
  if(!ON){dlg.innerHTML=`<div class="ubox"><button data-x aria-label="kapat">×</button><h3>Üyelik çok yakında</h3><p>Skorların haftalık tabloya girecek, her harfin haftalık liderine o haftanın etiketleri hediye.</p></div>`;dlg.hidden=false;return}
  if(user&&!nick)return nickForm();
  dlg.innerHTML=`<div class="ubox"><button data-x aria-label="kapat">×</button><h3>Gel, skorun yazılsın</h3><p>Her harfin haftalık 1.'sine o haftanın etiketleri hediye.</p>
- <button class="ugo" id="ug">Google ile devam et</button><p class="or">ya da e-postana giriş linki gönderelim</p>
+ <p class="or">e-postana tek tıkla giriş linki gönderelim, şifre yok.</p>
  <form id="um"><input type="email" required placeholder="e-posta" autocomplete="email"><button class="ugo">link gönder</button></form><p class="umsg" id="umsg"></p></div>`;dlg.hidden=false;
- dlg.querySelector('#ug').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]+location.hash}});
- dlg.querySelector('#um').onsubmit=async e=>{e.preventDefault();const em=e.target.querySelector('input').value.trim();const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href}});dlg.querySelector('#umsg').textContent=error?'olmadı: '+error.message:'linki gönderdik, e-postana bak.'};
+  dlg.querySelector('#um').onsubmit=async e=>{e.preventDefault();const em=e.target.querySelector('input').value.trim();const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href}});dlg.querySelector('#umsg').textContent=error?'olmadı: '+error.message:'linki gönderdik, e-postana bak.'};
 }
 function nickForm(){dlg.innerHTML=`<div class="ubox"><button data-x aria-label="kapat">×</button><h3>Tabloda hangi adla görünelim?</h3><p>3–20 karakter. Harf, rakam, alt çizgi.</p>
  <form id="un"><input required minlength="3" maxlength="20" pattern="[A-Za-z0-9_.çğıöşüÇĞİÖŞÜ\\-]{3,20}" placeholder="takma ad"><button class="ugo">kaydet</button></form><p class="umsg" id="umsg"></p></div>`;dlg.hidden=false;
