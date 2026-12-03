@@ -255,11 +255,11 @@ function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
   <p class="quote">“${esc(h[0])}” <b>${esc(h[1])}</b></p>
   <ul class="specs"><li>A3 · 29,7 × 42 cm</li><li>11 kiss-cut sticker</li><li>vinil</li><li>tek tek soyulur</li></ul>
   <p class="plab">içinden çıkanlardan</p><div class="peek">${peek}</div>
-  <div class="buy"><span class="price">yakında</span><span class="note">ilk baskı hazırlanıyor</span></div></div>
+  <div class="buy"><span class="price"><s>499 TL</s> 299 TL</span><span class="note">açılışa özel fiyat</span></div></div>
   <div class="pv pv-kupa"><h3>${esc(s.n)} <span>kupası</span></h3><p class="quote">Kupana hangi laf gelsin? <b>Etiketini seç.</b></p>
   <p class="plab">etiket seçenekleri · 11</p><div class="kchips"></div>
   <ul class="specs"><li>bembeyaz seramik</li><li>11 oz · standart kupa</li><li>tam renk baskı</li></ul>
-  <div class="buy"><span class="price">yakında</span><span class="note">kupa makinesi ısınıyor</span></div></div></div></div></div>`}
+  <div class="buy"><span class="price"><s>799 TL</s> 599 TL</span><span class="note">açılışa özel fiyat</span></div></div></div></div></div>`}
 function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.length],next=ORD[(i+1)%ORD.length];
  const ser=L.series.map((s,j)=>{if(s.iller){const IL=OF.iller;const p2=n=>String(n).padStart(2,'0');
   return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
@@ -269,7 +269,7 @@ function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.le
   <div class="info"><div class="pv pv-kupa"><h3><span id="ilkn">01 Adana</span> <span>kupası</span></h3><p class="quote">Yukarıdan ilini seç, sonra kupana gelecek etiketi seç.</p>
   <p class="plab">etiket seçenekleri · 11</p><div class="kchips"></div>
   <ul class="specs"><li>bembeyaz seramik</li><li>11 oz · standart kupa</li><li>tam renk baskı</li></ul>
-  <div class="buy"><span class="price">yakında</span><span class="note">81 ilin hepsi, her biri 11 etiketle</span></div></div></div></div></section>`}
+  <div class="buy"><span class="price"><s>799 TL</s> 599 TL</span><span class="note">açılışa özel fiyat</span></div></div></div></div></section>`}
   const sheet='';
   const prod=s.sheet?prodHTML(s,L,j):'';
   const cards=sheet+s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.sheet?'':(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join(''));
