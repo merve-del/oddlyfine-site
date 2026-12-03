@@ -83,6 +83,15 @@ footer small{display:block;font:400 13px 'Nunito Sans';color:#6d6680;margin-top:
  .tab a{display:grid;place-items:center;flex:1;height:42px;border-radius:12px}.tab a[aria-current]{background:var(--c)}
  .badge{width:72px;height:72px;font-size:46px}.badge.sm{width:54px;height:54px;font-size:28px}
  .door{padding:14px 16px;gap:14px}}
+.ilwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;margin-top:20px;align-items:start}
+.plates{display:flex;flex-wrap:wrap;gap:8px;max-height:640px;overflow:auto;padding:4px}
+.pl{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--ink);border-radius:9px;padding:0 10px 0 0;font:800 15px/1 'Baloo 2';color:var(--ink);cursor:pointer;overflow:hidden;box-shadow:2px 2px 0 var(--ink);transition:transform .15s}
+.pl i{font:700 9px/1 'Nunito Sans';font-style:normal;color:#fff;background:#2D5BD3;align-self:stretch;display:flex;align-items:flex-end;padding:4px 5px}
+.pl b{font-weight:800}.pl:hover{transform:translateY(-2px)}.pl.on{background:var(--yel);transform:translateY(-2px) rotate(-2deg)}
+.ilfig{margin:0;position:sticky;top:80px;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:12px;text-align:center}
+.ilfig img{width:100%;height:auto;display:block;border-radius:10px}
+.ilfig figcaption{font:800 16px 'Baloo 2';margin-top:8px}
+@media(max-width:760px){.ilwrap{grid-template-columns:1fr}.plates{max-height:260px}.ilfig{position:static}}
 #curtain{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--c,#FFD23F);clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .45s ease-in}
 #curtain.on{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
 a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--coral);outline-offset:3px}

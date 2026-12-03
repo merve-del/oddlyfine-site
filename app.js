@@ -242,7 +242,11 @@ function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" hr
  <p class="motto"><span>kadim dertler, yeni sürüm.</span></p><p class="hint">harfe dokun ya da yana çek: birbirine çarpsınlar · aşağı çek: sayfası açılsın</p></section>
  <div class="wrap"><div class="doors">${doors}</div></div>`}
 function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.length],next=ORD[(i+1)%ORD.length];
- const ser=L.series.map((s,j)=>{const cards=s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join('');
+ const ser=L.series.map((s,j)=>{if(s.iller){const IL=OF.iller;const p2=n=>String(n).padStart(2,'0');
+  return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
+  <div class="ilwrap"><div class="plates" role="list">${IL.map(([n,il],q)=>`<button class="pl${q?'':' on'}" data-n="${p2(n)}" data-il="${esc(il)}" role="listitem"><i>TR</i><b>${p2(n)}</b> ${esc(il)}</button>`).join('')}</div>
+  <figure class="ilfig"><img id="ilimg" src="il01.jpg" alt="01 Adana A3 sticker sayfası"><figcaption id="ilcap">01 Adana · A3 sayfa · 11 sticker</figcaption></figure></div></section>`}
+  const cards=s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join('');
   return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p>${s.trend?`<span class="trend">gündem · ${esc(s.trend)}</span>`:''}</div></div>
   <div class="shelf">${cards||`<article class="card"><div class="soon">bu seri ilmek ilmek geliyor</div><div class="t"><b>Yakında</b><i>—</i></div></article>`}</div></section>`}).join('');
  return `<div class="wrap"><section class="sec"><div class="knot" data-knot><span class="badge" style="--c:${L.c}">${L.L}</span><div><h1>${L.L} sayfası</h1><p class="sub">${esc(L.tag)}. Önce bir el oyun, sonra seriler.</p><div class="chips">${L.series.map((s,j)=>`<a class="chip" href="#s-${k}-${j}" style="text-decoration:none;color:inherit">${esc(s.n)}</a>`).join('')}</div></div></div>
@@ -260,6 +264,9 @@ function route(){const h=location.hash;
  requestAnimationFrame(()=>{buildRope();cur.classList.remove('on')});
  view.querySelectorAll('img').forEach(im=>im.addEventListener('load',buildRope,{once:true}))}
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;document.querySelectorAll('.pl.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const img=document.getElementById('ilimg');img.src=`il${b.dataset.n}.jpg`;img.alt=`${b.dataset.n} ${b.dataset.il} A3 sticker sayfası`;document.getElementById('ilcap').textContent=`${b.dataset.n} ${b.dataset.il} · A3 sayfa · 11 sticker`;
+ if(innerWidth<760)img.scrollIntoView({behavior:'smooth',block:'center'})});
 
 /* ---------- döngü ---------- */
 function frame(t){bgDraw(t);signStep(t);if(game&&game.vis){game.x.clearRect(0,0,game.w,game.h);const s=game.E.step(game);if(game.hud&&s)game.hud.textContent=s}requestAnimationFrame(frame)}
