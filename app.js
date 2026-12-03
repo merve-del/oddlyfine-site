@@ -18,7 +18,7 @@ const IC={
  not:'<path d="M6 3h11l4 4v16H6z"/><path d="M10 10h7M10 14h7M10 18h4"/>',
  ev:'<path d="M5 13V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><path d="M3 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v6H3z"/><path d="M6 19v2M20 19v2"/>'};
 const icon=k=>`<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1E1B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
-document.getElementById('links').innerHTML=['o','d','d','l','y','f','i','n','e'].map(k=>`<a href="#/${k}" style="--c:${LT[k].c}" aria-label="${LT[k].L} sayfası">${LT[k].L}</a>`).join('');
+document.getElementById('links').innerHTML=ORD.map(k=>`<a href="#/${k}" style="--c:${LT[k].c}" aria-label="${LT[k].L} sayfası">${LT[k].L}</a>`).join('');
 document.getElementById('tab').innerHTML=`<a href="#/" style="--c:#FFF4DC" aria-label="ana sayfa">${icon('ev0')}</a>`+ORD.map(k=>`<a href="#/${k}" style="--c:${LT[k].c}" aria-label="${LT[k].L} sayfası">${icon(LT[k].icon)}</a>`).join('');
 
 /* ---------- arka plan: akan iplikler ---------- */
@@ -239,7 +239,7 @@ addEventListener('keydown',e=>{if(!game)return;const k=e.key;if(![' ','ArrowUp',
 /* ---------- sayfalar ---------- */
 const lafHTML=(s,c,i)=>{const t=esc(s).replace(/~([^~]+)~/g,'<s>$1</s>');return `<article class="card"><div class="laf" style="--c:${c}"><span style="--r:${[-3,2,-1.5,3][i%4]}deg">${t}</span><em>LAF</em></div><div class="t"><b>Laf kartı</b><i>yakında</i></div></article>`};
 const tint=(c,i)=>[c,'#FFF4DC','#fff'][i%3];
-function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" href="#/${k}" data-knot style="--c:${L.c}"><span class="badge">${L.L}</span><span><h3>${L.L} · ${esc(L.series.map(s=>s.n.toLowerCase()).slice(0,3).join(', '))}</h3><span class="chips">${L.series.map(s=>`<span class="chip">${esc(s.n)}</span>`).join('')}</span><span class="go">▶ OYUN: ${esc(L.game.t)}</span></span></a>`}).join('');
+function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" href="#/${k}" data-knot style="--c:${L.c}"><span class="badge">${L.L}</span><span><h3>${L.L} · ${esc(L.series.map(s=>s.n.toLocaleLowerCase('tr')).slice(0,3).join(', '))}</h3><span class="chips">${L.series.map(s=>`<span class="chip">${esc(s.n)}</span>`).join('')}</span><span class="go">▶ OYUN: ${esc(L.game.t)}</span></span></a>`}).join('');
  return `<section class="hero"><div id="sign" aria-label="oddly fine: iplere asılı balon harfler. Harfe dokun, birbirine çarpsınlar. Aşağı çekince o harfin sayfası açılır."><svg></svg></div>
  <p class="motto"><span>kadim dertler, yeni sürüm.</span></p><p class="hint">harfe dokun ya da yana çek: birbirine çarpsınlar · aşağı çek: sayfası açılsın</p></section>
  <div class="wrap"><div class="doors">${doors}</div><section class="fiyat" id="fiyat"><div class="knot" data-knot><span class="badge" style="--c:#FFD23F">₺</span><div><h2>Fiyat listesi</h2><p class="sub">Her yerde tek fiyat. Sitemizden alırsan kargo bedava.</p></div></div>
@@ -267,13 +267,13 @@ const ROT=[-6,4,-3,7],KP='';
 function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
  const fl=[0,1,2].map(n=>`<img class="fl f${n}" src="${st(n)}" alt="" loading="lazy">`).join('');
  const peek=[0,1,2,3].map(n=>`<img src="${st(n)}" alt="${esc(s.n)} serisinden sticker" loading="lazy" style="--r:${ROT[n]}deg">`).join('');
- return `<div class="prod mugbox${j%2?' flip':''}" style="--c:${L.c}" data-v="sticker" data-k="${KP}k_${s.st}.jpg" data-tag="${L.L} · ${esc(s.n.toLowerCase())}">
+ return `<div class="prod mugbox${j%2?' flip':''}" style="--c:${L.c}" data-v="sticker" data-k="${KP}k_${s.st}.jpg" data-tag="${L.L} · ${esc(s.n.toLocaleLowerCase('tr'))}">
  <div class="stage"><div class="paper"><img src="${s.sheet}" alt="${esc(s.n)} A3 sticker sayfası" loading="lazy"><span class="peel"></span></div>${fl}<span class="stamp">A3 · 11 sticker</span>
   <div class="mugs"><canvas class="mugcv" width="1000" height="1000" aria-label="${esc(s.n)} kupası önizlemesi"></canvas><span class="mspin">kupa hazırlanıyor…</span></div></div>
  <div class="info"><div class="ptabs" role="tablist"><button role="tab" data-v="sticker" aria-selected="true">✂ sticker</button><button role="tab" data-v="kupa" aria-selected="false">☕ kupa</button></div>
   <div class="pv pv-sticker"><h3>${esc(s.n)} <span>sticker sayfası</span></h3>
   <p class="quote">“${esc(h[0])}” <b>${esc(h[1])}</b></p>
-  <ul class="specs"><li>A3 · 29,7 × 42 cm</li><li>11 kiss-cut sticker</li><li>vinil</li><li>tek tek soyulur</li></ul>
+  <ul class="specs"><li>A3 · 29,7 × 42 cm</li><li>11 kesimli sticker</li><li>vinil</li><li>tek tek soyulur</li></ul>
   <p class="plab">içinden çıkanlardan</p><div class="peek">${peek}</div>
   <div class="buy"><span class="price">349 TL</span><span class="note">sitemizden alırsan kargo bedava</span></div></div>
   <div class="pv pv-kupa"><h3>${esc(s.n)} <span>kupası</span></h3><p class="quote">Kupana hangi laf gelsin? <b>Etiketini seç.</b></p>

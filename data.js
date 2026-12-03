@@ -12,7 +12,7 @@ o: {L:'O', c:'#FF5E5B', name:'O sayfası', tag:'ofis, ocak, oddly fine', icon:'o
     items:[['paket2.jpg','Ofis belgeseli paketi','349 TL'],['seri4.jpg','Görev tamamlandı: çarşamba','349 TL']],
     laf:['bütçe onaylanmadı. yine.','hallederiz. (halletmedik)','toplantı bitti. iş başladı.']},
    {n:'Ocak', d:'Yeni yıl planları, eski maaş.', sheet:'seri_o_ocak.jpg',st:'o_ocak',hero:['yeni yıl geldi','eski maaşla karşıladık'], trend:'Ocak hazırlıkları erken başladı.', items:[], laf:['ocak geldi. para gitmedi.','yeni yıl. eski maaş.','plan yaptım. (yapmadım)']},
-   {n:'Ölmeyen kadro', d:'Her şeyi atlatan kadro. Hâlâ buradayız.', sheet:'seri_o_olmeyenkadro.jpg',st:'o_olmeyenkadro',hero:['her şey değişti','biz hâlâ buradayız'], items:[['paket1.jpg','Ölmeyen kadro paketi','349 TL']]}
+   {n:'Ölmeyen kadro', d:'Her şeyi atlatan kadro. Hala buradayız.', sheet:'seri_o_olmeyenkadro.jpg',st:'o_olmeyenkadro',hero:['her şey değişti','biz hala buradayız'], items:[['paket1.jpg','Ölmeyen kadro paketi','349 TL']]}
   ]},
 d: {L:'D', c:'#FF9EC4', name:'D sayfası', tag:'dizi, dertler, dergi', icon:'dizi',
   game:{t:'SPOILER YAĞMURU', k:'catch', d:'Sticker\'ları zarfa topla, spoiler bombalarına dokunma.'},
@@ -68,6 +68,6 @@ iller: [[1, "Adana"], [2, "Adıyaman"], [3, "Afyonkarahisar"], [4, "Ağrı"], [5
 
 /* karakter serileri */
 OF.letters.d.series.push({"n": "Diva Tiftik", "d": "Tiftik: Ankara keçisi, diva. Kendi lafları, kendi tavrı.", "kar": "tiftik", "kc": "#F2AAB6", "ad": "Tiftik", "laf": ["mesai başladı ama ben / başlamadım.", "kameram kapalı çünkü / huzurluyum.", "herkes beni anlamak zorunda değil / anlasa iyi olur.", "erken kalkmak başarıysa / başarısızım."], "items": []});
-OF.letters.o.series.push({"n": "Ofis Kedisi Tekir Bey", "d": "Tekir Bey: ofis kedisi. Kendi lafları, kendi tavrı.", "kar": "tekir", "kc": "#FF966E", "ad": "Tekir Bey", "laf": ["mail'ini gördüm / cevaplamadım.", "deadline yaklaşıyor ben / uzaklaşıyorum.", "\"5 dakikalık toplantı\" dediler / inandım.", "sabah enerjim / yükleniyor…"], "items": []});
+OF.letters.o.series.push({"n": "Ofis Kedisi Tekir Bey", "d": "Tekir Bey: ofis kedisi. Kendi lafları, kendi tavrı.", "kar": "tekir", "kc": "#FF966E", "ad": "Tekir Bey", "laf": ["mail'ini gördüm / cevaplamadım.", "deadline yaklaşıyor ben / uzaklaşıyorum.", "“5 dakikalık toplantı” dediler / inandım.", "sabah enerjim / yükleniyor…"], "items": []});
 OF.letters.i.series.push({"n": "İskele Martısı Mehmet", "d": "Martı Mehmet: simit mafyası. Kendi lafları, kendi tavrı.", "kar": "marti", "kc": "#8CC4F0", "ad": "Martı Mehmet", "laf": ["paylaşmayı severim / seninkini.", "simit benimdi / artık değil.", "planım yok ama / kanadım var."], "items": []});
 OF.letters.y.series.push({"n": "Yavaş Kadir", "d": "Kaplumbağa Kadir: erteleme ustası. Kendi lafları, kendi tavrı.", "kar": "kaplumbaga", "tc": "#1E1B2E", "kc": "#96E0B4", "ad": "Kaplumbağa Kadir", "laf": ["bu erteleme değil / strateji.", "yavaşım ama / gelmiyorum.", "yarın başlarım dedim / yarın da dedim."], "items": []});
