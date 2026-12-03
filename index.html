@@ -201,7 +201,7 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 
 /* fiyat listesi */
 .fiyat{margin:56px 0 10px}
-.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.plist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}@media(max-width:1100px){.plist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pc{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px 20px 20px}
 .pc .pi{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);border:3px solid var(--ink);font-size:24px}
 .pc h3{font:800 24px/1.1 'Baloo 2';margin:12px 0 6px}.pc p{margin:0 0 14px;color:#3b3654;font-size:15px}
@@ -229,6 +229,39 @@ a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(
 .lb li:first-child i{background:var(--yel)}.lb li span{flex:1}.lb li.me{background:#FFF4DC;border-radius:10px}
 .lbempty{color:#6b6585;margin:4px 0}.lbme{font-weight:800;margin:6px 0;min-height:1em}
 @media(max-width:760px){.uyebtn{font-size:13px;padding:5px 10px 2px}}
+
+/* tişört görünümü */
+.ktabs{margin-bottom:4px}.kar[data-v=tis] .ktabs::before{translate:100% 0}.ktabs::before{background:var(--kc)}
+.ktis{position:absolute;inset:0;z-index:3;background:#d9d3cb;opacity:0;scale:.94;pointer-events:none;transition:opacity .35s,scale .5s cubic-bezier(.3,1.5,.5,1)}
+.ktis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .55s cubic-bezier(.4,1.4,.5,1)}
+.ktis .tf{opacity:0;transform:rotateY(80deg)}.kar.front .ktis .tf{opacity:1;transform:none}.kar.front .ktis .tb{opacity:0;transform:rotateY(-80deg)}
+.ktis.hop{animation:khop .5s cubic-bezier(.3,1.6,.5,1)}
+.kar[data-v=tis] .ktis{opacity:1;scale:1;pointer-events:auto}
+.kflip{position:absolute;right:12px;top:12px;font:800 14px 'Baloo 2';background:var(--yel);border:3px solid var(--ink);border-radius:999px;padding:5px 12px 3px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.kar .vt-tis,.kar[data-v=tis] .vt-tas{display:none}.kar[data-v=tis] .vt-tis{display:flex}.kar[data-v=tis] ul.vt-tis{display:flex}
+/* seri sekmeleri (mobil) */
+.stabs,.snav{display:none}
+@media(max-width:760px){
+ .stabs{display:block;position:sticky;top:var(--navh,58px);z-index:4;margin:34px -14px 0;padding:8px 14px 10px;background:#fff8eaf2;backdrop-filter:blur(6px);border-bottom:3px solid var(--ink)}
+ .stabs .sl{display:block;font:800 11px 'Nunito Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#6b6585;margin-bottom:5px}
+ .sbar{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.sbar::-webkit-scrollbar{display:none}
+ .sbar button{flex:none;scroll-snap-align:center;font:800 15px 'Baloo 2';background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 13px 3px;white-space:nowrap;color:var(--ink)}
+ .sbar button.on{background:var(--c);box-shadow:3px 3px 0 var(--ink);translate:-2px -2px}
+ .sers>.series{display:none;padding-top:18px}.sers>.series.act{display:block;animation:pvin .4s cubic-bezier(.3,1.5,.5,1)}
+ .snav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+ .snav button{font:800 16px 'Baloo 2';background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px 4px;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+ /* yatay raflar: aşağı değil yana kaydır */
+ .shelf{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:16px -14px 0;padding:4px 14px 12px;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}
+ .shelf>.card{flex:0 0 62%;scroll-snap-align:center}.shelf>.card.a3{flex-basis:80%}
+ .klist{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:none}.klist button{flex:none;white-space:nowrap}
+ .plates{flex-wrap:nowrap;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);overflow-x:auto;max-height:none!important}
+ .peek,.plab.pk{display:none}
+ .prod .info h3,.kar .info h3{margin-top:10px}
+ .doors{gap:16px}.door .chips{display:none}
+ .prod,.kar{gap:14px;margin-top:14px}
+ .plist{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -14px;padding:16px 14px 14px;scrollbar-width:none}.plist::-webkit-scrollbar{display:none}
+ .plist>.pc{flex:0 0 74%;scroll-snap-align:center}
+}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="blob" style="width:420px;height:420px;background:#FFD23F;left:-120px;top:10vh" data-p=".12"></div>

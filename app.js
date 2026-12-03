@@ -246,22 +246,26 @@ function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" hr
  <div class="plist">
   <article class="pc" style="--c:#FF9EC4"><span class="pi">✂</span><h3>A3 sticker sayfası</h3><p>Bir serinin ~10 sticker'ı tek sayfada, kesimli.</p><b>349 TL</b></article>
   <article class="pc" style="--c:#4D9DE0"><span class="pi">☕</span><h3>Kupa</h3><p>Bembeyaz 11 oz seramik, etiketini sen seç.</p><b>549 TL</b></article>
-  <article class="pc best" style="--c:#7BE0A0"><span class="pi">🎁</span><h3>Özel gün paketi</h3><p>Kupa + A3 sticker sayfası, kraft zarfta, kişiye özel not kartıyla. Yılbaşı, sevgililer günü, doğum günü.</p><b>799 TL</b><i>en çok kazandıran</i></article>
+  <article class="pc best" style="--c:#7BE0A0"><span class="pi">🎁</span><h3>Özel gün paketi</h3><p>Kupa + A3 sticker sayfası, kraft zarfta, kişiye özel not kartıyla. Yılbaşı, sevgililer günü, doğum günü.</p><b>799 TL</b><i>hediyelik</i></article>
+  <article class="pc" style="--c:#FF966E"><span class="pi">👕</span><h3>Tişört</h3><p>%100 pamuk, kalın kumaş. Karakter sırtta, küçük "oddly fine" göğüste.</p><b>899 TL</b></article>
  </div>
  <p class="pnote">Haftanın liderlerine o haftanın etiketleri hediye. Oyunlar her harf sayfasında.</p></section></div>`}
 
 function karHTML(s,L,k,j){const P=s.laf.map(x=>x.split(' / '));const kp=n=>`${s.kar}_${n}.webp`;
- return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${s.kc}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p><span class="trend">yeni karakter serisi</span></div></div>
- <div class="kar" style="--kc:${s.kc};--tc:${s.tc||'#fff'};--bg:url(${s.kar}_bg.webp)" data-i="0"><div class="kstage" tabindex="0" aria-label="${esc(s.ad)}: lafı değiştirmek için dokun">
+ return `<section class="series${j?'':' act'}" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${s.kc}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p><span class="trend">yeni karakter serisi</span></div></div>
+ <div class="kar" style="--kc:${s.kc};--tc:${s.tc||'#fff'};--bg:url(${s.kar}_bg.webp)" data-i="0" data-v="tas" data-kar="${s.kar}"><div class="kstage" tabindex="0" aria-label="${esc(s.ad)}: lafı değiştirmek için dokun">
   <div class="kt">${P.map(([a,b],i)=>`<p class="${i?'':'on'}" style="--n:${b.replace(/\.$/,'').length}"><span><small>${esc(a)}</small><b>${esc(b.replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase().replace(/\.$/,''))}</b></span></p>`).join('')}</div>
-  <img class="kimg" src="${s.kar}_bg.webp" alt="${esc(s.ad)}"><span class="ksig">oddlyfine.art</span><span class="ktap">dokun · sıradaki laf ↻</span></div>
-  <div class="info"><h3>${esc(s.ad)} <span>serisi</span></h3><p class="quote">Her lafı ayrı bir tasarım. <b>Sticker, kupa ya da tişört; sen seç.</b></p>
+  <img class="kimg" src="${s.kar}_bg.webp" alt="${esc(s.ad)}"><span class="ksig">oddlyfine.art</span>
+  <div class="ktis"><img class="tb" src="${s.kar}_t1.webp" alt="${esc(s.ad)} tişört, sırt baskısı" loading="lazy"><img class="tf" src="tis_on.webp" alt="tişört önü, göğüste oddly fine" loading="lazy"><button class="kflip" type="button">önünü gör ↻</button></div><span class="ktap">dokun · sıradaki laf ↻</span></div>
+  <div class="info"><div class="ptabs ktabs" role="tablist"><button role="tab" data-v="tas" aria-selected="true">✂ sticker · kupa</button><button role="tab" data-v="tis" aria-selected="false">👕 tişört</button></div><h3>${esc(s.ad)} <span>serisi</span></h3><p class="quote">Her lafı ayrı bir tasarım. <b>Sticker, kupa ya da tişört; sen seç.</b></p>
   <p class="plab">laflar · ${P.length}</p><div class="klist">${P.map(([a,b],i)=>`<button class="${i?'':'on'}" data-i="${i}">${esc(b)}</button>`).join('')}</div>
-  <ul class="specs"><li>sticker 349 TL</li><li>kupa 549 TL</li><li>tişört yakında</li></ul>
-  <div class="buy"><span class="price">549 TL</span><span class="note">kupa · sitemizden alırsan kargo bedava</span></div></div></div>
+  <ul class="specs vt-tas"><li>sticker 349 TL</li><li>kupa 549 TL</li><li>tişört 899 TL</li></ul><ul class="specs vt-tis"><li>%100 pamuk</li><li>S – XXL</li><li>sırtta karakter</li><li>göğüste küçük logo</li></ul>
+  <div class="buy vt-tas"><span class="price">549 TL</span><span class="note">kupa · sticker sayfası 349 TL · sitemizden alırsan kargo bedava</span></div><div class="buy vt-tis"><span class="price">899 TL</span><span class="note">tişört · sitemizden alırsan kargo bedava</span></div></div></div>
  <div class="shelf">${P.map(([a,b],i)=>`<article class="card"><img src="${kp(i+1)}" alt="${esc(a+' '+b)}" loading="lazy"><div class="t"><b>${esc(b)}</b><i>${esc(s.ad)}</i></div></article>`).join('')}</div></section>`}
-function karSet(box,i){const ps=box.querySelectorAll('.kt p'),bs=box.querySelectorAll('.klist button');i=(i+ps.length)%ps.length;box.dataset.i=i;ps.forEach((p,q)=>p.classList.toggle('on',q===i));bs.forEach((b,q)=>b.classList.toggle('on',q===i));const im=box.querySelector('.kimg');im.classList.remove('hop');void im.offsetWidth;im.classList.add('hop')}
-document.addEventListener('click',e=>{const b=e.target.closest('.klist button');if(b){karSet(b.closest('.kar'),+b.dataset.i);return}const st=e.target.closest('.kstage');if(st){const box=st.closest('.kar');karSet(box,+box.dataset.i+1)}});
+function karSet(box,i){const ps=box.querySelectorAll('.kt p'),bs=box.querySelectorAll('.klist button');i=(i+ps.length)%ps.length;box.dataset.i=i;ps.forEach((p,q)=>p.classList.toggle('on',q===i));bs.forEach((b,q)=>b.classList.toggle('on',q===i));const tb=box.querySelector('.tb');if(tb)tb.src=`${box.dataset.kar}_t${i+1}.webp`;const im=box.querySelector(box.dataset.v==='tis'?'.ktis':'.kimg');im.classList.remove('hop');void im.offsetWidth;im.classList.add('hop')}
+document.addEventListener('click',e=>{const f=e.target.closest('.kflip');if(f){const box=f.closest('.kar');box.classList.toggle('front');f.textContent=box.classList.contains('front')?'sırtını gör ↻':'önünü gör ↻';return}
+ const kt=e.target.closest('.ktabs button');if(kt){const box=kt.closest('.kar'),v=kt.dataset.v;if(box.dataset.v===v)return;box.dataset.v=v;box.classList.remove('front');box.querySelector('.kflip').textContent='önünü gör ↻';kt.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===kt));const t=kt.parentNode;t.classList.remove('sq');void t.offsetWidth;t.classList.add('sq');return}
+ const b=e.target.closest('.klist button');if(b){karSet(b.closest('.kar'),+b.dataset.i);return}const st=e.target.closest('.kstage');if(st){const box=st.closest('.kar');karSet(box,+box.dataset.i+1)}});
 document.addEventListener('keydown',e=>{const st=e.target.closest&&e.target.closest('.kstage');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const box=st.closest('.kar');karSet(box,+box.dataset.i+1)}});
 const ROT=[-6,4,-3,7],KP='';
 function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
@@ -274,15 +278,15 @@ function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
   <div class="pv pv-sticker"><h3>${esc(s.n)} <span>sticker sayfası</span></h3>
   <p class="quote">“${esc(h[0])}” <b>${esc(h[1])}</b></p>
   <ul class="specs"><li>A3 · 29,7 × 42 cm</li><li>11 kesimli sticker</li><li>vinil</li><li>tek tek soyulur</li></ul>
-  <p class="plab">içinden çıkanlardan</p><div class="peek">${peek}</div>
+  <p class="plab pk">içinden çıkanlardan</p><div class="peek">${peek}</div>
   <div class="buy"><span class="price">349 TL</span><span class="note">sitemizden alırsan kargo bedava</span></div></div>
   <div class="pv pv-kupa"><h3>${esc(s.n)} <span>kupası</span></h3><p class="quote">Kupana hangi laf gelsin? <b>Etiketini seç.</b></p>
   <p class="plab">etiket seçenekleri · 11</p><div class="kchips"></div>
   <ul class="specs"><li>bembeyaz seramik</li><li>11 oz · standart kupa</li><li>tam renk baskı</li></ul>
-  <div class="buy"><span class="price">549 TL</span><span class="note">sitemizden alırsan kargo bedava</span></div></div></div></div></div>`}
+  <div class="buy"><span class="price">549 TL</span><span class="note">sitemizden alırsan kargo bedava</span></div></div></div></div>`}
 function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.length],next=ORD[(i+1)%ORD.length];
  const ser=L.series.map((s,j)=>{if(s.iller){const IL=OF.iller;const p2=n=>String(n).padStart(2,'0');
-  return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
+  return `<section class="series${j?'':' act'}" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
   <div class="ilwrap"><div class="plates" role="list">${IL.map(([n,il],q)=>`<button class="pl${q?'':' on'}" data-n="${p2(n)}" data-il="${esc(il)}" role="listitem"><i>TR</i><b>${p2(n)}</b> ${esc(il)}</button>`).join('')}</div>
   <figure class="ilfig"><img id="ilimg" src="il01.jpg" alt="01 Adana A3 sticker sayfası"><figcaption id="ilcap">01 Adana · A3 sayfa · 11 sticker</figcaption></figure></div>
   <div class="prod mugbox ilmug" id="ilmug" style="--c:${L.c}" data-v="kupa" data-k="${KP}k_il01.jpg" data-plate="01 Adana"><div class="stage"><div class="mugs"><canvas class="mugcv" width="1000" height="1000" aria-label="il kupası önizlemesi"></canvas><span class="mspin">kupa hazırlanıyor…</span></div></div>
@@ -294,14 +298,17 @@ function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.le
   const sheet='';
   const prod=s.sheet?prodHTML(s,L,j):'';
   const cards=sheet+s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.sheet?'':(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join(''));
-  return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p>${s.trend?`<span class="trend">gündem · ${esc(s.trend)}</span>`:''}</div></div>
-  ${prod}${(cards||!prod)?`<div class="shelf">`:'<div hidden>'}${cards||`<article class="card"><div class="soon">bu seri ilmek ilmek geliyor</div><div class="t"><b>Yakında</b><i>—</i></div></article>`}</div></section>`}).join('');
+  return `<section class="series${j?'':' act'}" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p>${s.trend?`<span class="trend">gündem · ${esc(s.trend)}</span>`:''}</div></div>
+  ${prod}${(cards||!prod)?`<div class="shelf">`:'<div hidden>'}${cards||`<article class="card"><div class="soon">bu seri ilmek ilmek geliyor</div><div class="t"><b>Yakında</b><i>—</i></div></article>`}</div></section>`}).join('').replace(/<\/section>(?=$|<section class="series)/g,SNAV);
  return `<div class="wrap"><section class="sec"><div class="knot" data-knot><span class="badge" style="--c:${L.c}">${L.L}</span><div><h1>${L.L} sayfası</h1><p class="sub">${esc(L.tag)}. Önce bir el oyun, sonra seriler.</p><div class="chips">${L.series.map((s,j)=>`<a class="chip" href="#s-${k}-${j}" style="text-decoration:none;color:inherit">${esc(s.n)}</a>`).join('')}</div></div></div>
  <div class="game"><div class="ghead"><span>${esc(L.game.t)}</span><span id="ghud"></span></div><canvas id="gc" tabindex="0" aria-label="${esc(L.game.t)}: ${esc(L.game.d)}"></canvas>
  <div class="pad" id="pad"><button data-d="L" aria-label="sol">◀</button><button data-d="U" aria-label="yukarı">▲</button><button data-d="D" aria-label="aşağı">▼</button><button data-d="R" aria-label="sağ">▶</button></div></div>
- <p class="gdesc">${esc(L.game.d)}</p></section>${ser}
+ <p class="gdesc">${esc(L.game.d)}</p></section>
+ <nav class="stabs" aria-label="seriler"><span class="sl">seriler · kaydır ↔</span><div class="sbar">${L.series.map((s,j)=>`<button class="${j?'':'on'}" data-j="${j}" style="--c:${s.kc||tint(L.c,j)}">${esc(s.n)}</button>`).join('')}</div></nav>
+ <div class="sers" data-j="0" data-n="${L.series.length}">${ser}</div>
  <div class="next"><a class="back" href="#/${prev}" style="--c:${LT[prev].c}">← ${LT[prev].L}</a><a class="back" href="#/">ana sayfa</a><a class="back" href="#/${next}" style="--c:${LT[next].c}">${LT[next].L} →</a></div></div>`}
 
+const SNAV='<div class="snav"><button data-d="-1">‹ önceki seri</button><button data-d="1">sonraki seri ›</button></div></section>';
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,POWS={kupa:['şlap!','yapıştı!','hop!'],sticker:['fırt!','geri döndü!','pıt!']};
 function stageFx(p,v){if(RM)return;const st=p.querySelector('.stage'),R=st.getBoundingClientRect(),tx=R.width*.5,ty=R.height*.56;
  if(v==='kupa'){const src=p.querySelector('.fl.f0');if(src){const r=src.getBoundingClientRect(),c=src.cloneNode();c.className='flyst';c.style.cssText=`left:${r.left-R.left}px;top:${r.top-R.top}px;width:${r.width}px`;st.appendChild(c);
@@ -313,14 +320,14 @@ function burst(st,x,y,v){const cols=['#FFD23F','#FF5E5B','#FF9EC4','#4D9DE0','#7
   d.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*L}px,${Math.sin(a)*L}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*L*1.2}px,${Math.sin(a)*L*1.2+20}px) scale(.2)`,opacity:0}],{duration:650+Math.random()*250,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>d.remove()}
  const w=document.createElement('b');w.className='pow';const ws=POWS[v];w.textContent=ws[Math.random()*ws.length|0];w.style.cssText=`left:${x}px;top:${y-70}px`;st.appendChild(w);
  w.animate([{transform:'scale(0) rotate(-20deg)',opacity:1},{transform:'scale(1.25) rotate(6deg)',offset:.35},{transform:'scale(1) rotate(-4deg)',opacity:1,offset:.75},{transform:'translateY(-24px) scale(.9)',opacity:0}],{duration:950,easing:'ease-out'}).onfinish=()=>w.remove()}
-document.addEventListener('click',e=>{const b=e.target.closest('.ptabs button');if(!b)return;const p=b.closest('.prod'),v=b.dataset.v;if(p.dataset.v===v)return;p.dataset.v=v;p.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+document.addEventListener('click',e=>{const b=e.target.closest('.prod .ptabs button');if(!b)return;const p=b.closest('.prod'),v=b.dataset.v;if(p.dataset.v===v)return;p.dataset.v=v;p.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
  const t=b.parentNode;t.classList.remove('sq');void t.offsetWidth;t.classList.add('sq');stageFx(p,v);if(v==='kupa'&&!p._mug){p._mug=1;window.mugBox&&mugBox(p)}});
 function route(){const h=location.hash;
  if(h.startsWith('#s-'))return;/* sayfa içi seri bağlantısı */
  const k=(h.match(/^#\/(\w)/)||[])[1];const ok=k&&LT[k];
  view.innerHTML=ok?page(k):home();document.title=ok?`oddly fine · ${LT[k].L}`:'oddly fine · kadim dertler, yeni sürüm.';
  document.querySelectorAll('#links a,#tab a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===(ok?'#/'+k:'#/')));
- scrollTo(0,0);buildSign();signEvents();game=ok?mountGame(k,LT[k].game.k):null;
+ scrollTo(0,0);document.documentElement.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');buildSign();signEvents();game=ok?mountGame(k,LT[k].game.k):null;
  requestAnimationFrame(()=>{buildRope();cur.classList.remove('on')});
  view.querySelectorAll('img').forEach(im=>im.addEventListener('load',buildRope,{once:true}));window.mugWatch&&mugWatch(view)}
 addEventListener('hashchange',route);
@@ -336,3 +343,20 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{bgSize
 addEventListener('load',buildRope);document.fonts&&document.fonts.ready.then(buildRope);
 requestAnimationFrame(frame);
 }
+
+/* ---------- mobil: seri sekmeleri ---------- */
+const MOB=()=>innerWidth<=760;
+function setSer(j,scroll){const w=document.querySelector('.sers');if(!w)return;const n=+w.dataset.n;j=(j+n)%n;w.dataset.j=j;
+ w.querySelectorAll(':scope>.series').forEach(x=>x.classList.toggle('act',+x.dataset.j===j));
+ document.querySelectorAll('.sbar button').forEach(b=>{const on=+b.dataset.j===j;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+ const sec=w.querySelector(`:scope>.series[data-j="${j}"]`);
+ if(MOB()){if(scroll!==false){const nb=document.querySelector('.stabs');const y=nb.getBoundingClientRect().top+scrollY-(document.querySelector('nav').offsetHeight)+2;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}}
+ else if(scroll!==false&&sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+ window.mugWatch&&mugWatch(sec||document);requestAnimationFrame(buildRope)}
+document.addEventListener('click',e=>{const b=e.target.closest('.sbar button');if(b){setSer(+b.dataset.j);return}
+ const sn=e.target.closest('.snav button');if(sn){const w=document.querySelector('.sers');setSer(+w.dataset.j+(+sn.dataset.d));return}
+ const a=e.target.closest('a.chip[href^="#s-"]');if(a){e.preventDefault();setSer(+a.getAttribute('href').split('-').pop())}});
+let tx0=null,ty0=0;
+document.addEventListener('touchstart',e=>{if(!MOB()||!e.target.closest('.sers')||e.target.closest('.plates,.shelf,.klist,.peek,.kchips,canvas,.sbar')){tx0=null;return}tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;
+ if(Math.abs(dx)>70&&Math.abs(dy)<45){const w=document.querySelector('.sers');if(w)setSer(+w.dataset.j+(dx<0?1:-1))}},{passive:true});
