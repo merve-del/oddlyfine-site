@@ -106,7 +106,7 @@ addEventListener('scroll',ropeScroll,{passive:true});
 const txt=(x,s,X,Y)=>{x.font='11px "Press Start 2P",monospace';x.textAlign='center';const m=x.measureText(s).width;x.fillStyle=CREAM;x.fillRect(X-m/2-8,Y-15,m+16,22);x.strokeStyle=INK;x.lineWidth=2;x.strokeRect(X-m/2-8,Y-15,m+16,22);x.fillStyle=INK;x.fillText(s,X,Y)};
 const hiGet=k=>{try{return+localStorage.getItem('of-'+k)||0}catch(e){return 0}},hiSet=(k,v)=>{try{localStorage.setItem('of-'+k,v)}catch(e){}};
 const over=(g,a,b)=>{txt(g.x,a,g.w/2,g.h/2-12);txt(g.x,b||'TEKRAR İÇİN DOKUN',g.w/2,g.h/2+16)};
-const rec=g=>{if(g.sc>g.hi){g.hi=g.sc|0;hiSet(g.key,g.hi)}};
+const rec=g=>{if(g.sc>g.hi){g.hi=g.sc|0;hiSet(g.key,g.hi)}if(!g._sent){g._sent=1;dispatchEvent(new CustomEvent('of-skor',{detail:{k:g.key,p:g.sc|0}}));setTimeout(()=>g._sent=0,1500)}};
 const G={};
 /* O: ofis kaçışı (koşu) */
 G.runner={init(g){Object.assign(g,{st:'idle',y:0,vy:0,obs:[],t:0,sp:5,sc:0})},
@@ -242,7 +242,13 @@ const tint=(c,i)=>[c,'#FFF4DC','#fff'][i%3];
 function home(){const doors=ORD.map(k=>{const L=LT[k];return `<a class="door" href="#/${k}" data-knot style="--c:${L.c}"><span class="badge">${L.L}</span><span><h3>${L.L} · ${esc(L.series.map(s=>s.n.toLowerCase()).slice(0,3).join(', '))}</h3><span class="chips">${L.series.map(s=>`<span class="chip">${esc(s.n)}</span>`).join('')}</span><span class="go">▶ OYUN: ${esc(L.game.t)}</span></span></a>`}).join('');
  return `<section class="hero"><div id="sign" aria-label="oddly fine: iplere asılı balon harfler. Harfe dokun, birbirine çarpsınlar. Aşağı çekince o harfin sayfası açılır."><svg></svg></div>
  <p class="motto"><span>kadim dertler, yeni sürüm.</span></p><p class="hint">harfe dokun ya da yana çek: birbirine çarpsınlar · aşağı çek: sayfası açılsın</p></section>
- <div class="wrap"><div class="doors">${doors}</div></div>`}
+ <div class="wrap"><div class="doors">${doors}</div><section class="fiyat" id="fiyat"><div class="knot" data-knot><span class="badge" style="--c:#FFD23F">₺</span><div><h2>Fiyat listesi</h2><p class="sub">Her yerde tek fiyat. Sitemizden alırsan kargo bedava.</p></div></div>
+ <div class="plist">
+  <article class="pc" style="--c:#FF9EC4"><span class="pi">✂</span><h3>A3 sticker sayfası</h3><p>Bir serinin ~10 sticker'ı tek sayfada, kesimli.</p><b>349 TL</b></article>
+  <article class="pc" style="--c:#4D9DE0"><span class="pi">☕</span><h3>Kupa</h3><p>Bembeyaz 11 oz seramik, etiketini sen seç.</p><b>549 TL</b></article>
+  <article class="pc best" style="--c:#7BE0A0"><span class="pi">🎁</span><h3>Özel gün paketi</h3><p>Kupa + A3 sticker sayfası, kraft zarfta, kişiye özel not kartıyla. Yılbaşı, sevgililer günü, doğum günü.</p><b>799 TL</b><i>en çok kazandıran</i></article>
+ </div>
+ <p class="pnote">Haftanın liderlerine o haftanın etiketleri hediye. Oyunlar her harf sayfasında.</p></section></div>`}
 
 function karHTML(s,L,k,j){const P=s.laf.map(x=>x.split(' / '));const kp=n=>`${s.kar}_${n}.webp`;
  return `<section class="series" id="s-${k}-${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${s.kc}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p><span class="trend">yeni karakter serisi</span></div></div>
