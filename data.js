@@ -19,7 +19,7 @@ d: {L:'D', c:'#FF9EC4', name:'D sayfası', tag:'dizi, dertler, dergi', icon:'diz
   series:[
    {n:'Dizi',sheet:'seri_d_dizi.jpg',st:'d_dizi',hero:['önceki bölümlerde','yine idare ettik'], d:'Altyazı, jenerik, önceki bölümlerde.', trend:'Yıl sonu dizi finalleri ve "önceki bölümlerde" nostaljisi.', items:[['seri5.jpg','Sezon finali: taht','349 TL']], laf:['sezon finali: maaş gelmedi.','önceki bölümlerde: idare ettik.','jenerik bitti. iş devam.']},
    {n:'Dertler',sheet:'seri_d_dertler.jpg',st:'d_dertler',hero:['dertler eski','güncellemesi yeni'], d:'Kadim kadro. Kadim dertler, yeni sürüm.', trend:'Soğuk hava ve geçim dertleri.', items:[['paket4.jpg','Kadim dertler paketi','349 TL'],['seri1.jpg','Kadim dertler, yeni sürüm','349 TL']], laf:['kira ödendi. ısıtma değil.','kadim dert. yeni fatura.','hala buradayım. soğukta.']},
-   {n:'Dergi',sheet:'seri_d_dergi.jpg',st:'d_dergi',hero:['kapak konusu','pazartesi neden var?'], d:'Kapak manşetleri gibi laflar. Yakında.', items:[], laf:[]}
+   {n:'Dergi',sheet:'seri_d_dergi.jpg',st:'d_dergi',hero:['kapak konusu','pazartesi neden var?'], d:'Kapak manşetleri gibi laflar.', items:[], laf:[]}
   ]},
 l: {L:'L', c:'#FFD23F', name:'L sayfası', tag:'laf, liste, labirent', icon:'laf',
   game:{t:'LABİRENT · İPLİK-MAN', k:'maze', d:'İlmekleri topla, makastan kaç. Ok tuşları, kaydırma ya da ekrandaki tuşlar.'},
@@ -32,8 +32,8 @@ y: {L:'Y', c:'#B79CF5', name:'Y sayfası', tag:'yaşam, yılbaşı, yumak, yoga'
   series:[
    {n:'Yaşam',sheet:'seri_y_yasam.jpg',st:'y_yasam',hero:['nasılsınız?','nasıl olayım, salı'], d:'Sokak röportajları, soru ve dürüst cevap.', trend:'Kar yağışı ve sokak röportajı paylaşımları.', items:[['paket0.jpg','Fatura & kombi paketi','349 TL']], laf:['— nasılsınız? — soğuk.','kar yağdı. kira yağmadı.','sokaktayım. (evdeyim)']},
    {n:'Yılbaşı',sheet:'seri_y_yilbasi.jpg',st:'y_yilbasi',hero:['kutlama var','bütçe yok'], d:'Kutlama var, bütçe yok.', trend:'Yılbaşı hazırlıkları ve fine-ish beklentiler.', items:[['paket3.jpg','Yılbaşı: bütçe sürümü','349 TL']], laf:['yılbaşı geldi. enerji gelmedi.','kutlama var. bütçe yok.','yeni yıl. eski dert.','karar verdim. (vermedim)']},
-   {n:'Yumak',sheet:'seri_y_yumak.jpg',st:'y_yumak',hero:['ipin ucunu kaçırdık','yumak olduk'], d:'Bizim ip. İlmek ilmek dertler. Yakında.', items:[], laf:[]},
-   {n:'Yoga',sheet:'seri_y_yoga.jpg',st:'y_yoga',hero:['derin nefes aldım','fatura gördüm, tuttum'], d:'Esneklik: sadece toplantı saatinde. Yakında.', items:[], laf:[]}
+   {n:'Yumak',sheet:'seri_y_yumak.jpg',st:'y_yumak',hero:['ipin ucunu kaçırdık','yumak olduk'], d:'Bizim ip. İlmek ilmek dertler.', items:[], laf:[]},
+   {n:'Yoga',sheet:'seri_y_yoga.jpg',st:'y_yoga',hero:['derin nefes aldım','fatura gördüm, tuttum'], d:'Esneklik: sadece toplantı saatinde.', items:[], laf:[]}
   ]},
 f: {L:'F', c:'#4D9DE0', name:'F sayfası', tag:'film, final, fine-ish', icon:'film',
   game:{t:'UÇAN MISIR', k:'flappy', d:'Patlamış mısır film şeritlerinin arasından geçsin. Dokun ya da boşluk.'},

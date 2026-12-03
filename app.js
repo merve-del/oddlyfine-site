@@ -54,7 +54,7 @@ function buildSign(){sign=document.getElementById('sign');lets=[];ropes=[];if(!s
    const up=e=>{const d=o.drag;if(!d)return;o.drag=null;o.hold=false;
     if(d.mode==='pull'){if(o.pull>40)release(o,e.clientX,e.clientY)}
     else if(!d.mode){const r=im.getBoundingClientRect();kick(o,e.clientX<r.left+r.width/2?1:-1)}};
-   im.addEventListener('pointerup',up);im.addEventListener('pointercancel',up);
+   im.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});im.addEventListener('pointerup',up);im.addEventListener('pointercancel',up);
    im.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const r=im.getBoundingClientRect();release(o,r.left+r.width/2,r.top+r.height/2)}if(e.key===' '){e.preventDefault();kick(o,1)}});
    x+=l.w*sc+gap}});
  /* açılış: O'yu geri çekip bırak, sıra sıra çarpışsınlar */
@@ -284,9 +284,8 @@ function prodHTML(s,L,j){const st=n=>`st_${s.st}_${n}.webp`,h=s.hero||['',''];
   <p class="plab">etiket seçenekleri · 11</p><div class="kchips"></div>
   <ul class="specs"><li>bembeyaz seramik</li><li>11 oz · standart kupa</li><li>tam renk baskı</li></ul>
   <div class="buy"><span class="price">549 TL</span><span class="note">sitemizden alırsan kargo bedava</span></div></div></div></div>`}
-function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.length],next=ORD[(i+1)%ORD.length];
- const ser=L.series.map((s,j)=>{if(s.iller){const IL=OF.iller;const p2=n=>String(n).padStart(2,'0');
-  return `<section class="series${j?'':' act'}" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
+function serList(k){const L=LT[k];return L.series.map((s,j)=>{if(s.iller){const IL=OF.iller;const p2=n=>String(n).padStart(2,'0');
+  return `<section class="series" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
   <div class="ilwrap"><div class="plates" role="list">${IL.map(([n,il],q)=>`<button class="pl${q?'':' on'}" data-n="${p2(n)}" data-il="${esc(il)}" role="listitem"><i>TR</i><b>${p2(n)}</b> ${esc(il)}</button>`).join('')}</div>
   <figure class="ilfig"><img id="ilimg" src="il01.jpg" alt="01 Adana A3 sticker sayfası"><figcaption id="ilcap">01 Adana · A3 sayfa · 11 sticker</figcaption></figure></div>
   <div class="prod mugbox ilmug" id="ilmug" style="--c:${L.c}" data-v="kupa" data-k="${KP}k_il01.jpg" data-plate="01 Adana"><div class="stage"><div class="mugs"><canvas class="mugcv" width="1000" height="1000" aria-label="il kupası önizlemesi"></canvas><span class="mspin">kupa hazırlanıyor…</span></div></div>
@@ -298,17 +297,59 @@ function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.le
   const sheet='';
   const prod=s.sheet?prodHTML(s,L,j):'';
   const cards=sheet+s.items.map(([f,n,p])=>`<article class="card"><img src="${f}" alt="${esc(n)}" loading="lazy"><div class="t"><b>${esc(n)}</b><i>${esc(p)}</i></div></article>`).join('')+(s.sheet?'':(s.laf||[]).map((t,m)=>lafHTML(t,tint(L.c,m+j),m)).join(''));
-  return `<section class="series${j?'':' act'}" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p>${s.trend?`<span class="trend">gündem · ${esc(s.trend)}</span>`:''}</div></div>
-  ${prod}${(cards||!prod)?`<div class="shelf">`:'<div hidden>'}${cards||`<article class="card"><div class="soon">bu seri ilmek ilmek geliyor</div><div class="t"><b>Yakında</b><i>—</i></div></article>`}</div></section>`}).join('').replace(/<\/section>(?=$|<section class="series)/g,SNAV);
- return `<div class="wrap"><section class="sec"><div class="knot" data-knot><span class="badge" style="--c:${L.c}">${L.L}</span><div><h1>${L.L} sayfası</h1><p class="sub">${esc(L.tag)}. Önce bir el oyun, sonra seriler.</p><div class="chips">${L.series.map((s,j)=>`<a class="chip" href="#s-${k}-${j}" style="text-decoration:none;color:inherit">${esc(s.n)}</a>`).join('')}</div></div></div>
+  return `<section class="series" id="s-${k}-${j}" data-j="${j}"><div class="knot" data-knot><span class="badge sm" style="--c:${tint(L.c,j)}">${L.L}${j+1}</span><div><h2>${esc(s.n)}</h2><p class="sub">${esc(s.d)}</p></div></div>
+  ${prod}${(cards||!prod)?`<div class="shelf">`:'<div hidden>'}${cards||`<article class="card"><div class="soon">bu seri ilmek ilmek geliyor</div><div class="t"><b>Yakında</b><i>—</i></div></article>`}</div></section>`})}
+function cover(s,L){if(s.kar)return `${s.kar}_1.webp`;if(s.iller)return 'il06.jpg';if(s.sheet)return s.sheet;return (s.items[0]||[])[0]||''}
+function kinds(s){const r=[];if(s.sheet||s.kar||s.iller)r.push('✂');if(s.st||s.iller)r.push('☕');if(s.kar)r.push('👕');return r}
+function serCard(k,s,j){const L=LT[k],im=cover(s,L);
+ return `<button class="sc" data-k="${k}" data-j="${j}" style="--c:${s.kc||tint(L.c,j)}"><span class="scim${s.kar?' kar':''}">${im?`<img src="${im}" alt="" loading="lazy">`:`<span class="soon">ilmek ilmek geliyor</span>`}</span>
+ <span class="sct"><b>${esc(s.kar?s.ad:s.n)}</b><span>${esc(s.kar?s.n:s.d)}</span><i>${kinds(s).map(x=>`<em>${x}</em>`).join('')||'<em>yakında</em>'}</i></span></button>`}
+function page(k){const L=LT[k],i=ORD.indexOf(k),prev=ORD[(i+ORD.length-1)%ORD.length],next=ORD[(i+1)%ORD.length];
+ return `<div class="wrap"><section class="sec"><div class="knot" data-knot><span class="badge" style="--c:${L.c}">${L.L}</span><div><h1>${L.L} sayfası</h1><p class="sub">${esc(L.tag)}. Önce bir el oyun, sonra seriler.</p></div></div>
  <div class="game"><div class="ghead"><span>${esc(L.game.t)}</span><span id="ghud"></span></div><canvas id="gc" tabindex="0" aria-label="${esc(L.game.t)}: ${esc(L.game.d)}"></canvas>
  <div class="pad" id="pad"><button data-d="L" aria-label="sol">◀</button><button data-d="U" aria-label="yukarı">▲</button><button data-d="D" aria-label="aşağı">▼</button><button data-d="R" aria-label="sağ">▶</button></div></div>
  <p class="gdesc">${esc(L.game.d)}</p></section>
- <nav class="stabs" aria-label="seriler"><span class="sl">seriler · kaydır ↔</span><div class="sbar">${L.series.map((s,j)=>`<button class="${j?'':'on'}" data-j="${j}" style="--c:${s.kc||tint(L.c,j)}">${esc(s.n)}</button>`).join('')}</div></nav>
- <div class="sers" data-j="0" data-n="${L.series.length}">${ser}</div>
+ <section class="raf"><div class="knot" data-knot><span class="badge sm" style="--c:${L.c}">${L.L}</span><div><h2>${L.L} serileri</h2><p class="sub">Bir seriye dokun: sticker, kupa ve tişörtü orada.</p></div></div>
+ <div class="scs">${L.series.map((s,j)=>serCard(k,s,j)).join('')}</div></section>
  <div class="next"><a class="back" href="#/${prev}" style="--c:${LT[prev].c}">← ${LT[prev].L}</a><a class="back" href="#/">ana sayfa</a><a class="back" href="#/${next}" style="--c:${LT[next].c}">${LT[next].L} →</a></div></div>`}
 
-const SNAV='<div class="snav"><button data-d="-1">‹ önceki seri</button><button data-d="1">sonraki seri ›</button></div></section>';
+/* ---------- seri penceresi ---------- */
+let SH=null;
+function openSheet(k,j,v,push){const L=LT[k],n=L.series.length;j=(j+n)%n;const html=serList(k)[j];
+ if(!SH){SH=document.createElement('div');SH.className='sheet';SH.innerHTML=`<div class="shbg"></div><div class="shin" role="dialog" aria-modal="true"><div class="shhd"><button class="shp" aria-label="önceki seri">‹</button><span class="sht"></span><button class="shn" aria-label="sonraki seri">›</button><button class="shx" aria-label="kapat">✕</button></div><div class="shbd"></div></div>`;document.body.appendChild(SH);
+  SH.addEventListener('click',e=>{if(e.target.closest('.shx')||e.target.classList.contains('shbg'))closeSheet();
+   if(e.target.closest('.shp'))openSheet(SH.dataset.k,+SH.dataset.j-1);if(e.target.closest('.shn'))openSheet(SH.dataset.k,+SH.dataset.j+1)});
+  let y0=null;SH.querySelector('.shhd').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});SH.querySelector('.shhd').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)closeSheet();y0=null},{passive:true})}
+ SH.dataset.k=k;SH.dataset.j=j;const s=L.series[j];
+ SH.querySelector('.sht').innerHTML=`<span class="badge sm" style="--c:${s.kc||tint(L.c,j)}">${L.L}${j+1}</span>${esc(s.kar?s.ad:s.n)}`;
+ const bd=SH.querySelector('.shbd');bd.innerHTML=html;bd.scrollTop=0;
+ SH.querySelectorAll('.shp,.shn').forEach(b=>b.hidden=n<2);
+ if(!SH.classList.contains('on')){SH.classList.add('on');document.documentElement.classList.add('noscroll');if(push!==false)history.pushState({sheet:1},'',location.href)}
+ window.mugWatch&&mugWatch(bd);
+ if(v){const b=bd.querySelector(`.ptabs button[data-v="${v}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click()}}
+function closeSheet(fromPop){if(!SH||!SH.classList.contains('on'))return;SH.classList.remove('on');document.documentElement.classList.remove('noscroll');SH.querySelector('.shbd').innerHTML='';if(!fromPop&&history.state&&history.state.sheet)history.back()}
+addEventListener('popstate',()=>closeSheet(true));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('click',e=>{const c=e.target.closest('.sc,.uk');if(!c)return;if(c.dataset.go){location.hash=c.dataset.go;return}openSheet(c.dataset.k,+c.dataset.j,c.dataset.v)});
+
+/* ---------- ürünler: yalın katalog ---------- */
+function urunList(){const U=[];ORD.forEach(k=>{const L=LT[k];L.series.forEach((s,j)=>{const base={k,j,c:s.kc||tint(L.c,j)};
+  if(s.kar){U.push({...base,t:'sticker',v:'tas',img:`${s.kar}_paket.webp`,ad:`${s.ad} sticker seti`,alt:`${L.L} · karakter serisi`,f:'349 TL'});
+   U.push({...base,t:'tisort',v:'tis',img:`${s.kar}_t1.webp`,ad:`${s.ad} tişörtü`,alt:`${s.laf.length} farklı laf`,f:'899 TL'})}
+  if(s.iller){U.push({...base,t:'sticker',img:'il06.jpg',ad:'81 il sticker sayfası',alt:'ilini seç',f:'349 TL'});U.push({...base,t:'kupa',img:'mug_il.webp',ad:'İl kupası',alt:'ilini seç',f:'549 TL'})}
+  if(s.sheet&&s.st){U.push({...base,t:'sticker',v:'sticker',img:s.sheet,ad:`${s.n} sticker sayfası`,alt:`${L.L} · A3, 11 sticker`,f:'349 TL'});U.push({...base,t:'kupa',v:'kupa',img:`mug_${s.st}.webp`,ad:`${s.n} kupası`,alt:`${L.L} · 11 laf seçeneği`,f:'549 TL'})}
+ })});return U}
+const UT=[['hepsi','hepsi'],['sticker','✂ sticker'],['kupa','☕ kupa'],['tisort','👕 tişört'],['paket','🎁 paket']];
+function urunler(){const U=urunList();const n=t=>t==='hepsi'?U.length+1:t==='paket'?1:U.filter(u=>u.t===t).length;
+ return `<div class="wrap urun"><section class="sec"><h1>Ürünler</h1><p class="sub">Hepsi tek fiyat. Sitemizden alırsan kargo bedava.</p>
+ <div class="uf" role="tablist">${UT.map(([v,l],i)=>`<button role="tab" data-f="${v}" aria-selected="${!i}">${l} <small>${n(v)}</small></button>`).join('')}</div>
+ <div class="ug" data-f="hepsi">
+ <button class="uk" data-t="paket" data-go="#/" data-pk="1" style="--c:#7BE0A0"><span class="ukim pk">🎁<b>kendin karıştır</b></span><span class="ukt"><b>Özel gün paketi</b><span>tişört + kupa + sticker</span><i>fiyat seçimine göre</i></span></button>
+ ${['tisort','kupa','sticker'].map(t=>U.filter(u=>u.t===t).map(u=>`<button class="uk" data-t="${u.t}" data-k="${u.k}" data-j="${u.j}" data-v="${u.v||''}" style="--c:${u.c}"><span class="ukim ${u.t}"><img src="${u.img}" alt="" loading="lazy"></span><span class="ukt"><b>${esc(u.ad)}</b><span>${esc(u.alt)}</span><i>${u.f}</i></span></button>`).join('')).join('')}
+ </div></section></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.uf button');if(!b)return;const g=document.querySelector('.ug');g.dataset.f=b.dataset.f;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b))});
+document.addEventListener('click',e=>{const p=e.target.closest('.uk[data-pk]');if(!p)return;e.stopImmediatePropagation();location.hash='#/';setTimeout(()=>{const el=document.getElementById('paket');el&&el.scrollIntoView({behavior:'smooth'})},700)},true);
+
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,POWS={kupa:['şlap!','yapıştı!','hop!'],sticker:['fırt!','geri döndü!','pıt!']};
 function stageFx(p,v){if(RM)return;const st=p.querySelector('.stage'),R=st.getBoundingClientRect(),tx=R.width*.5,ty=R.height*.56;
  if(v==='kupa'){const src=p.querySelector('.fl.f0');if(src){const r=src.getBoundingClientRect(),c=src.cloneNode();c.className='flyst';c.style.cssText=`left:${r.left-R.left}px;top:${r.top-R.top}px;width:${r.width}px`;st.appendChild(c);
@@ -324,8 +365,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.prod .ptabs but
  const t=b.parentNode;t.classList.remove('sq');void t.offsetWidth;t.classList.add('sq');stageFx(p,v);if(v==='kupa'&&!p._mug){p._mug=1;window.mugBox&&mugBox(p)}});
 function route(){const h=location.hash;
  if(h.startsWith('#s-')||h==='#paket')return;/* sayfa içi seri bağlantısı */
- const k=(h.match(/^#\/(\w)/)||[])[1];const ok=k&&LT[k];
- view.innerHTML=ok?page(k):home();document.title=ok?`oddly fine · ${LT[k].L}`:'oddly fine · kadim dertler, yeni sürüm.';
+ closeSheet(true);const U=h.startsWith('#/urunler');const k=U?null:(h.match(/^#\/(\w)$/)||[])[1];const ok=k&&LT[k];
+ view.innerHTML=U?urunler():ok?page(k):home();document.title=U?'oddly fine · ürünler':ok?`oddly fine · ${LT[k].L}`:'oddly fine · kadim dertler, yeni sürüm.';
+ document.querySelector('.urunbtn')&&document.querySelector('.urunbtn').toggleAttribute('aria-current',U);
  document.querySelectorAll('#links a,#tab a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===(ok?'#/'+k:'#/')));
  scrollTo(0,0);document.documentElement.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');buildSign();signEvents();window.paketMount&&paketMount();game=ok?mountGame(k,LT[k].game.k):null;
  requestAnimationFrame(()=>{buildRope();cur.classList.remove('on')});
@@ -344,21 +386,5 @@ addEventListener('load',buildRope);document.fonts&&document.fonts.ready.then(bui
 requestAnimationFrame(frame);
 }
 
-/* ---------- mobil: seri sekmeleri ---------- */
-const MOB=()=>innerWidth<=760;
-function setSer(j,scroll){const w=document.querySelector('.sers');if(!w)return;const n=+w.dataset.n;j=(j+n)%n;w.dataset.j=j;
- w.querySelectorAll(':scope>.series').forEach(x=>x.classList.toggle('act',+x.dataset.j===j));
- document.querySelectorAll('.sbar button').forEach(b=>{const on=+b.dataset.j===j;b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
- const sec=w.querySelector(`:scope>.series[data-j="${j}"]`);
- if(MOB()){if(scroll!==false){const nb=document.querySelector('.stabs');const y=nb.getBoundingClientRect().top+scrollY-(document.querySelector('nav').offsetHeight)+2;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}}
- else if(scroll!==false&&sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
- window.mugWatch&&mugWatch(sec||document);requestAnimationFrame(buildRope)}
-document.addEventListener('click',e=>{const b=e.target.closest('.sbar button');if(b){setSer(+b.dataset.j);return}
- const sn=e.target.closest('.snav button');if(sn){const w=document.querySelector('.sers');setSer(+w.dataset.j+(+sn.dataset.d));return}
- const a=e.target.closest('a.chip[href^="#s-"]');if(a){e.preventDefault();setSer(+a.getAttribute('href').split('-').pop())}});
-let tx0=null,ty0=0;
-document.addEventListener('touchstart',e=>{if(!MOB()||!e.target.closest('.sers')||e.target.closest('.plates,.shelf,.klist,.peek,.kchips,canvas,.sbar')){tx0=null;return}tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;
- if(Math.abs(dx)>70&&Math.abs(dy)<45){const w=document.querySelector('.sers');if(w)setSer(+w.dataset.j+(dx<0?1:-1))}},{passive:true});
 
 document.addEventListener('click',e=>{const a=e.target.closest('a.pklink');if(a){e.preventDefault();document.getElementById('paket').scrollIntoView({behavior:'smooth'})}});
